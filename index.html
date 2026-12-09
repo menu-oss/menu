@@ -75,6 +75,11 @@ textarea{min-height:84px;padding:10px;resize:vertical}
 .staff .btn{background:#2b2f37;color:#fff;border-color:#3a3f49}
 .staff .msg{font-size:13px;color:#c9ccd2}
 .preview{background:var(--accs);color:#a13a00;font-size:13px;padding:8px 12px;border-radius:10px;margin-bottom:10px}
+.rv{display:inline-flex;gap:6px;margin-left:8px;vertical-align:1px}
+.rv button{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.rv button.ok.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rv button.no.on{background:var(--badl);border-color:var(--badl);color:#fff}
+.rvst{font-size:12px;color:var(--mute);margin-left:6px}
 .hidden{display:none!important}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 </style>
@@ -87,6 +92,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </header>
 
+  <div id="reNote" class="notes hidden"></div>
   <div id="previewNote" class="preview hidden">미리보기 화면이에요. AI 대신 예시 데이터로 움직이고, 기록은 남지 않아요.</div>
 
   <div id="staffBox" class="staff hidden">
@@ -96,13 +102,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="btn sm" id="stLoad">점주 제출본 불러오기</button>
       <button class="btn sm" id="stXlsx">일괄 등록 엑셀 받기</button>
       <button class="btn sm" id="stDone">등록 완료 처리</button>
+      <button class="btn sm" id="stSelf">직접 사진 올려 진행</button>
     </div>
-    <div class="msg" id="stMsg">점주가 제출한 내용을 불러오거나, 받은 사진을 직접 올려서 진행하세요.</div>
+    <div class="msg" id="stMsg">운영팀 암호를 넣고 「점주 제출본 불러오기」를 누르세요. 사장님 대신 진행할 때만 「직접 사진 올려 진행」을 누르세요.</div>
   </div>
 
   <!-- 1. 매장 사진 (외관 · 포스) -->
   <section id="s1">
-    <div class="card">
+    <div class="card" id="card-exterior">
       <h2>매장 외관 사진<span class="need" id="extNeed">필수</span></h2>
       <p class="mute">간판과 입구가 함께 보이게, 매장 밖에서 정면으로 찍어주세요. 앱에서 손님에게 보여지는 사진이에요.</p>
       <div class="pick">
@@ -113,9 +120,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <input type="file" id="extGal" accept="image/*" multiple class="hidden" data-kind="exterior">
       <div class="thumbs" id="th-exterior"></div>
     </div>
-    <div class="card">
-      <h2>포스기·키오스크 사진<span class="need opt">있으면</span></h2>
-      <p class="mute">카운터의 포스기, 키오스크가 잘 보이게 찍어주세요. 연동 준비에 써요. 없으면 넘어가도 돼요.</p>
+    <div class="card" id="card-pos">
+      <h2>포스기 사진<span class="need opt">있으면</span></h2>
+      <p class="mute">카운터의 포스기가 잘 보이게 찍어주세요. 없으면 넘어가도 돼요.</p>
       <div class="pick">
         <label for="posCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
         <label for="posGal">🖼️<br>앨범에서 고르기<span>최대 5장</span></label>
@@ -123,6 +130,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <input type="file" id="posCam" accept="image/*" capture="environment" class="hidden" data-kind="pos">
       <input type="file" id="posGal" accept="image/*" multiple class="hidden" data-kind="pos">
       <div class="thumbs" id="th-pos"></div>
+    </div>
+    <div class="card" id="card-kiosk">
+      <h2>키오스크 사진<span class="need opt">있으면</span></h2>
+      <p class="mute">키오스크가 있으면 기기 전체가 보이게 <b>정면</b>과 <b>옆면</b>을 한 장씩 찍어주세요. 없으면 넘어가도 돼요.</p>
+      <div class="pick">
+        <label for="kioCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
+        <label for="kioGal">🖼️<br>앨범에서 고르기<span>최대 5장</span></label>
+      </div>
+      <input type="file" id="kioCam" accept="image/*" capture="environment" class="hidden" data-kind="kiosk">
+      <input type="file" id="kioGal" accept="image/*" multiple class="hidden" data-kind="kiosk">
+      <div class="thumbs" id="th-kiosk"></div>
     </div>
   </section>
 
@@ -156,6 +174,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
   <!-- 4. 확인 -->
   <section id="s4" class="hidden">
+    <div class="card hidden" id="staffPhotos"></div>
     <div class="card" style="padding:14px 16px">
       <h2>읽은 메뉴를 확인해 주세요</h2>
       <p class="mute">틀린 이름이나 가격은 눌러서 바로 고칠 수 있어요. <b style="color:#8a5a00">노란 칸</b>은 AI가 확실하지 않은 부분, <b style="color:#b4232a">빨간 칸</b>은 꼭 고쳐야 하는 부분이에요. 고치지 않고 제출해도 담당자가 한 번 더 확인해요.</p>
@@ -200,14 +219,23 @@ const STAFF = q.get('staff') === '1';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TEMPS = ['HOT/ICE', 'HOT', 'ICE', '-'], STATES = ['판매중', '미판매'];
-const MAX = { exterior: 5, pos: 5, menu: 8 };
-const KEY = 'passorder_menu_' + (S || 'preview');
+const MAX = { exterior: 5, pos: 5, kiosk: 5, menu: 8 };
+const KLAB = { exterior: '외관', pos: '포스기', kiosk: '키오스크', menu: '메뉴판' };
+const RE = STAFF ? [] : (q.get('re') || '').split(',').filter(k => ['exterior', 'menu', 'pos', 'kiosk'].includes(k));
+const REMODE = RE.length > 0, RE_PHOTO = RE.filter(k => k !== 'menu');
+const KEY = 'passorder_menu_' + (S || 'preview') + (REMODE ? '_re_' + RE.join('') : '');
 let step = 1, menus = [], opts = [], notes = '', tab = 'menu', filt = 'all', touched = false;
-const photos = { exterior: [], pos: [], menu: [] }; // { id, thumb, data(메뉴판만), state: up|ok|err, warn }
+const photos = { exterior: [], pos: [], kiosk: [], menu: [] }; // { id, thumb, data(메뉴판만), state: up|ok|err, warn }
 
 $('#storeName').textContent = N || (S ? '매장 ' + S : '');
 if (PREVIEW) $('#previewNote').classList.remove('hidden');
-if (STAFF) { $('#staffBox').classList.remove('hidden'); $('#extNeed').textContent = '운영팀은 선택'; $('#extNeed').classList.add('opt'); }
+if (STAFF) {
+  $('#staffBox').classList.remove('hidden'); $('#extNeed').textContent = '운영팀은 선택'; $('#extNeed').classList.add('opt');
+  try { $('#staffKey').value = localStorage.getItem('passorder_staff_key') || ''; $('#staffWho').value = localStorage.getItem('passorder_staff_who') || ''; } catch (e) {}
+  ['staffKey', 'staffWho'].forEach(id => $('#' + id).addEventListener('change', () => { try { localStorage.setItem(id === 'staffKey' ? 'passorder_staff_key' : 'passorder_staff_who', $('#' + id).value.trim()); } catch (e) {} }));
+}
+let staffIdle = STAFF; // 운영팀 화면은 불러오기 전까지 사진 칸을 숨김
+let staffReview = false; // 제출본을 불러와 검수 중이면 아래 제출 버튼을 숨김
 const staffKey = () => STAFF ? $('#staffKey').value.trim() : '';
 
 async function api(body) {
@@ -226,7 +254,7 @@ if (!S && !PREVIEW) {
 function save() {
   try {
     const keep = k => photos[k].filter(p => p.state === 'ok').map(p => ({ id: p.id, thumb: p.thumb, warn: p.warn }));
-    localStorage.setItem(KEY, JSON.stringify({ step: step === 3 ? 2 : step, menus, opts, notes, memo: $('#memo').value, exterior: keep('exterior'), pos: keep('pos'), menuCount: photos.menu.length, at: Date.now() }));
+    localStorage.setItem(KEY, JSON.stringify({ step: step === 3 ? 2 : step, menus, opts, notes, memo: $('#memo').value, exterior: keep('exterior'), pos: keep('pos'), kiosk: keep('kiosk'), menuCount: photos.menu.length, at: Date.now() }));
   } catch (e) {}
 }
 function restore() {
@@ -234,7 +262,7 @@ function restore() {
   let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (!d || Date.now() - d.at > 14 * 864e5) return;
   if (d.step === 5) { show(5); $('#doneSum').textContent = '이미 제출하셨어요. 다시 보내려면 담당자에게 말씀해 주세요.'; return true; }
-  ['exterior', 'pos'].forEach(k => photos[k] = (d[k] || []).map(p => ({ ...p, state: 'ok' })));
+  ['exterior', 'pos', 'kiosk'].forEach(k => photos[k] = (d[k] || []).map(p => ({ ...p, state: 'ok' })));
   menus = d.menus || []; opts = d.opts || []; notes = d.notes || ''; $('#memo').value = d.memo || '';
   renderThumbs();
   if (menus.length && d.step === 4) { render(); show(4); return true; }
@@ -244,24 +272,32 @@ function restore() {
 /* ── 화면 전환 ── */
 function show(n) {
   step = n;
-  ['s1', 's2', 's3', 's4', 's5'].forEach((id, i) => $('#' + id).classList.toggle('hidden', i + 1 !== n));
+  ['s1', 's2', 's3', 's4', 's5'].forEach((id, i) => $('#' + id).classList.toggle('hidden', staffIdle || i + 1 !== n));
+  $('#title').classList.toggle('hidden', staffIdle);
+  if (staffIdle) { $('.bar').classList.add('hidden'); document.querySelectorAll('.steps i').forEach(el => el.classList.remove('on')); return; }
   document.querySelectorAll('.steps i').forEach((el, i) => el.classList.toggle('on', i < n));
   $('#title').textContent = n === 1 ? '매장 사진 올리기' : n <= 3 ? '메뉴판 사진 올리기' : n === 4 ? '메뉴 확인하기' : '제출 완료';
   const next = $('#next'), back = $('#back');
-  back.classList.toggle('hidden', !(n === 2 || n === 4));
+  back.classList.toggle('hidden', !(n === 2 || n === 4) || (n === 2 && REMODE && !RE_PHOTO.length));
   back.textContent = n === 4 ? '다시 읽기' : '이전';
   $('.bar').classList.toggle('hidden', n === 3 || n === 5);
   const busy = k => photos[k].some(p => p.state === 'up');
-  if (n === 1) {
+  if (n === 1 && REMODE) {
+    const up = RE_PHOTO.some(k => busy(k)), ok = RE_PHOTO.every(k => photos[k].some(p => p.state === 'ok'));
+    next.disabled = !ok || up;
+    next.textContent = up ? '사진 올리는 중…' : !ok ? '사진을 올려주세요' : RE.includes('menu') ? '다음: 메뉴판 사진' : '다시 보내기';
+  } else if (n === 1) {
     const ok = photos.exterior.some(p => p.state === 'ok') || STAFF;
-    next.disabled = !ok || busy('exterior') || busy('pos');
-    next.textContent = busy('exterior') || busy('pos') ? '사진 올리는 중…' : ok ? '다음: 메뉴판 사진' : '외관 사진을 올려주세요';
+    const up = busy('exterior') || busy('pos') || busy('kiosk');
+    next.disabled = !ok || up;
+    next.textContent = up ? '사진 올리는 중…' : ok ? '다음: 메뉴판 사진' : '외관 사진을 올려주세요';
   }
   if (n === 2) {
     const c = photos.menu.length;
     next.disabled = !c; next.textContent = c ? `사진 ${c}장으로 메뉴 읽기` : (menus.length ? '메뉴판 사진을 다시 올려주세요' : '메뉴판 사진을 올려주세요');
   }
-  if (n === 4) { next.disabled = false; next.textContent = '확인 완료, 제출하기'; }
+  if (n === 4) { next.disabled = false; next.textContent = REMODE ? '다시 보내기' : '확인 완료, 제출하기'; }
+  if (n === 4 && staffReview) $('.bar').classList.add('hidden');
   save(); window.scrollTo(0, 0);
 }
 
@@ -294,7 +330,7 @@ function quality(img) {
 }
 async function addFiles(kind, list) {
   for (const f of list) {
-    if (photos[kind].length >= MAX[kind]) { flash(`${kind === 'menu' ? '메뉴판' : kind === 'pos' ? '포스기' : '외관'} 사진은 ${MAX[kind]}장까지예요`); break; }
+    if (photos[kind].length >= MAX[kind]) { flash(`${KLAB[kind]} 사진은 ${MAX[kind]}장까지예요`); break; }
     if (!f.type.startsWith('image/') && !/\.(heic|heif)$/i.test(f.name)) continue;
     let big, small, warn = '';
     try { big = await shrink(f, 1800, 0.85); small = await shrink(f, 240, 0.7); warn = quality(big.img); }
@@ -309,10 +345,10 @@ async function addFiles(kind, list) {
     renderThumbs();
   }
   const n = photos[kind].filter(p => p.state === 'ok').length;
-  if (n) log('사진 올림', `${kind === 'menu' ? '메뉴판' : kind === 'pos' ? '포스' : '외관'} ${n}장`);
+  if (n) log('사진 올림', `${KLAB[kind]} ${n}장`);
 }
 function renderThumbs() {
-  ['exterior', 'pos', 'menu'].forEach(k => {
+  ['exterior', 'pos', 'kiosk', 'menu'].forEach(k => {
     $('#th-' + k).innerHTML = photos[k].map((p, i) => {
       const st = p.state === 'up' ? '<div class="st">올리는 중</div>' : p.state === 'err' ? `<div class="st b">${esc(p.err)} · 눌러서 빼기</div>` : p.warn ? `<div class="st w">${esc(p.warn)}</div>` : '';
       return `<div class="thumb ${p.state === 'up' ? 'up' : ''}"><img alt="사진 ${i + 1}" src="${p.thumb}">${p.state === 'up' ? '' : `<button class="x" aria-label="사진 빼기" data-k="${k}" data-i="${i}">×</button>`}${st}</div>`;
@@ -421,14 +457,24 @@ async function submit() {
   if (b) { filt = 'chk'; document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x.dataset.f === 'chk')); render(); $('#next').textContent = `빨간 칸 ${b}개를 먼저 고쳐주세요`; setTimeout(() => show(4), 2500); return; }
   const next = $('#next'); next.disabled = true; next.textContent = '보내는 중…';
   try {
-    const res = await api({ action: 'submit', menus, options: opts, memo: $('#memo').value.trim() });
+    const res = REMODE ? await api({ action: 'resubmit', kinds: RE, menus, options: opts })
+      : await api({ action: 'submit', menus, options: opts, memo: $('#memo').value.trim() });
     if (!res.ok) throw new Error(res.error);
-    $('#doneSum').textContent = `외관 ${photos.exterior.length}장 · 포스 ${photos.pos.length}장 · 메뉴 ${menus.length}개 · 옵션 ${opts.length}개`;
+    $('#doneSum').textContent = `외관 ${photos.exterior.length}장 · 포스기 ${photos.pos.length}장 · 키오스크 ${photos.kiosk.length}장 · 메뉴 ${menus.length}개 · 옵션 ${opts.length}개`;
     if (STAFF) { $('#stMsg').textContent = '제출본을 저장했어요. 엑셀을 받아 일괄 등록한 뒤 「등록 완료 처리」를 눌러주세요.'; show(4); }
     else show(5);
   } catch (e) { next.disabled = false; next.textContent = (e.message && e.message.length < 40 ? e.message : '전송 실패') + ', 다시 눌러주세요'; }
 }
-$('#next').onclick = () => step === 1 ? show(2) : step === 2 ? read() : step === 4 ? submit() : null;
+async function resubmitPhotos() {
+  const next = $('#next'); next.disabled = true; next.textContent = '보내는 중…';
+  try {
+    const res = await api({ action: 'resubmit', kinds: RE });
+    if (!res.ok) throw new Error(res.error);
+    $('#doneSum').textContent = RE_PHOTO.map(k => `${KLAB[k]} ${photos[k].length}장`).join(' · ');
+    show(5);
+  } catch (e) { next.disabled = false; next.textContent = (e.message && e.message.length < 40 ? e.message : '전송 실패') + ', 다시 눌러주세요'; }
+}
+$('#next').onclick = () => step === 1 ? (REMODE && !RE.includes('menu') ? resubmitPhotos() : show(2)) : step === 2 ? read() : step === 4 ? submit() : null;
 $('#back').onclick = () => show(step === 4 ? 2 : 1);
 
 /* ── 운영팀 ── */
@@ -440,9 +486,46 @@ $('#stLoad').onclick = async () => {
     const r = await (await fetch(`${API}?action=get&s=${encodeURIComponent(S)}&staffKey=${encodeURIComponent(staffKey())}`)).json();
     if (!r.ok) return stMsg(r.error);
     if (!r.menus.length && !r.options.length) return stMsg('아직 점주가 제출한 내용이 없어요.');
-    load(r); render(); show(4); stMsg(`${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
+    staffIdle = false; staffReview = true; load(r); review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
   } catch (e) { stMsg('불러오지 못했어요.'); }
 };
+let review = {}, decisions = {}, reasons = {}, lastPhotos = null;
+function rvButtons(k) {
+  const cur = decisions[k] || review[k] || '';
+  const st = review[k] ? `<span class="rvst">현재: ${esc(review[k])}</span>` : '';
+  return `<span class="rv"><button class="ok ${cur === '승인' ? 'on' : ''}" data-rv="${k}" data-d="승인">승인</button><button class="no ${cur === '반려' ? 'on' : ''}" data-rv="${k}" data-d="반려">반려</button></span>${st}`;
+}
+function renderStaffPhotos(ph) {
+  const box = $('#staffPhotos'); lastPhotos = ph;
+  if (!ph) { box.classList.add('hidden'); return; }
+  const sec = k => {
+    const list = ph[k] || [];
+    if (!list.length && !review[k]) return `<div style="margin-top:10px"><h3>${KLAB[k]} <span class="mute">없음</span></h3></div>`;
+    const why = (decisions[k] === '반려') ? `<input class="rvwhy" data-why="${k}" value="${esc(reasons[k] || '')}" placeholder="사장님께 보낼 사유 (선택, 예: 사진이 흐려요)" style="width:100%;min-height:38px;margin-top:6px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font:inherit;font-size:15px">` : '';
+    return `<div style="margin-top:12px"><h3>${KLAB[k]} <span class="mute">${list.length}장</span>${rvButtons(k)}</h3>${why}` +
+      (list.length ? `<div class="thumbs">${list.map((p, i) => `<a class="thumb" href="${esc(p.url)}" target="_blank" rel="noopener" title="원본 열기">${p.thumb ? `<img alt="${KLAB[k]} ${i + 1}" src="${p.thumb}">` : `<div class="st" style="position:static;height:100%;display:grid;place-items:center">원본 열기</div>`}</a>`).join('')}</div>` : '<p class="mute">없음</p>') + '</div>';
+  };
+  const changed = Object.keys(decisions).filter(k => decisions[k] !== review[k]).length;
+  box.innerHTML = '<h2>제출된 사진 · 검수</h2><p class="mute">사진을 누르면 원본이 크게 열려요. 종류마다 승인/반려를 고르고 「검수 결과 보내기」를 누르세요. 반려한 항목은 사장님께 그 칸만 다시 올려 달라고 채널톡이 가요. 외관은 승인하면 백오피스에 저장돼요.</p>' +
+    ['exterior', 'menu', 'pos', 'kiosk'].map(sec).join('') +
+    `<button class="btn main" id="rvSend" style="width:100%;margin-top:14px" ${changed ? '' : 'disabled'}>${changed ? `검수 결과 보내기 (${changed}개)` : '바뀐 검수 결과 없음'}</button>`;
+  box.classList.remove('hidden');
+}
+document.addEventListener('input', e => { const w = e.target.closest('[data-why]'); if (w) reasons[w.dataset.why] = w.value; });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-rv]');
+  if (b) { decisions[b.dataset.rv] = b.dataset.d; renderStaffPhotos(lastPhotos); return; }
+  if (e.target.id !== 'rvSend') return;
+  const send = {}; Object.keys(decisions).forEach(k => { if (decisions[k] !== review[k]) send[k] = decisions[k]; });
+  const rej = Object.keys(send).filter(k => send[k] === '반려');
+  if (rej.length && !confirm(`${rej.map(k => KLAB[k]).join(', ')} 반려 → 사장님께 다시 올려 달라는 채널톡이 가요. 보낼까요?`)) return;
+  e.target.disabled = true; e.target.textContent = '보내는 중…';
+  const r = await api({ action: 'review', decisions: send, reasons, who: $('#staffWho').value.trim() }).catch(() => ({ ok: false, error: '보내지 못했어요' }));
+  if (!r.ok) { stMsg(r.error); renderStaffPhotos(lastPhotos); return; }
+  review = r.review || review; decisions = {}; reasons = {}; renderStaffPhotos(lastPhotos);
+  stMsg('검수 결과를 보냈어요.' + (r.sent ? ' 채널톡: ' + r.sent : ''));
+});
+$('#stSelf').onclick = () => { staffIdle = false; staffReview = false; $('#staffPhotos').classList.add('hidden'); show(1); stMsg('사진을 올려 직접 진행해요. 제출하면 「등록 대기」로 기록돼요.'); };
 $('#stXlsx').onclick = async () => {
   if (!menus.length && !opts.length) return stMsg('먼저 사진을 읽거나 제출본을 불러오세요.');
   if (counts().b) return stMsg('빨간 칸을 먼저 고쳐주세요. 그대로 올리면 등록이 실패해요.');
@@ -476,8 +559,14 @@ const DEMO = { notes: '2번 사진 아래쪽이 잘려 있어요. 이어지는 �
   { category: '토스트 조각', name: '4조각', price: 0, required: 'Y', link: '사과쏙 햄치 토스트' }, { category: '토스트 조각', name: '8조각', price: 2500, required: 'Y', link: '사과쏙 햄치 토스트' },
   { category: '추가', name: '샷 추가', price: 500, required: 'N', link: '커피 전체' }] };
 
+if (REMODE) {
+  ['exterior', 'pos', 'kiosk'].forEach(k => $('#card-' + k).classList.toggle('hidden', !RE.includes(k)));
+  $('#reNote').textContent = '📌 ' + RE.map(k => KLAB[k]).join(', ') + ' 사진만 다시 올려주시면 돼요. 나머지는 그대로 접수됐어요.';
+  $('#reNote').classList.remove('hidden');
+}
 if (!STAFF) log('링크 열람');
-if (!restore()) show(1);
+if (!restore()) show(REMODE && !RE_PHOTO.length ? 2 : 1);
+if (STAFF && $('#staffKey').value) $('#stLoad').click(); // 암호를 기억해 둔 기기는 바로 불러오기
 })();
 </script>
 </body>
