@@ -16,12 +16,23 @@ h1{font-size:24px;line-height:1.3;margin:2px 0 0}
 h2{font-size:18px;margin:0 0 6px}
 h3{font-size:16px;margin:0 0 2px}
 p{margin:0}.mute{color:var(--mute);font-size:14px}
-.steps{display:flex;gap:4px;margin:12px 0 18px}
-.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-.steps i.on{background:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 12px;padding:0;list-style:none}
+.steps li{display:grid;gap:5px;font-size:12px;color:var(--mute);text-align:center;line-height:1.3}
+.steps li::before{content:"";height:5px;border-radius:3px;background:var(--line)}
+.steps li.on::before{background:var(--acc)}.steps li.on{color:var(--ink)}
+.steps li.cur{font-weight:700;color:var(--acc)}
+.pct{font-size:13px;color:var(--mute);margin:-4px 0 10px}
+.check{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.check li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.check li.ok{background:#e9f7ef;border-color:#9fd8b6;color:#0b6b33}
+.check li.need{border-color:var(--acc);color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .need{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:var(--accs);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .need.opt{color:var(--mute);background:#eef0f3}
+.need.imp{color:#b4232a;background:var(--bad)}
+.example{margin-top:10px;font-size:14px;color:var(--acc)}
+.example summary{cursor:pointer;font-weight:600}
+.example img{width:100%;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .pick label{display:grid;place-items:center;gap:4px;min-height:84px;border:1.5px dashed var(--line);border-radius:14px;cursor:pointer;font-weight:600;text-align:center;padding:10px}
 .pick label span{font-size:13px;color:var(--mute);font-weight:400}
@@ -89,7 +100,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <header>
     <div class="store" id="storeName"></div>
     <h1 id="title">매장 자료 올리기</h1>
-    <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <ol class="steps" id="steps"><li>매장 사진</li><li>메뉴판</li><li>메뉴 확인</li><li>제출 완료</li></ol>
+    <div class="pct" id="pct"></div>
+    <ul class="check" id="check" aria-label="준비한 자료"></ul>
   </header>
 
   <div id="reNote" class="notes hidden"></div>
@@ -108,11 +121,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="msg" id="stMsg">운영팀 암호를 넣고 「점주 제출본 불러오기」를 누르세요. 사장님 대신 진행할 때만 「직접 사진 올려 진행」을 누르세요.</div>
   </div>
 
-  <!-- 1. 매장 사진 (외관 · 포스) -->
+  <!-- 1. 매장 자료 (외관 · 내부 · 포스 · 키오스크 · 추가 자료) -->
   <section id="s1">
     <div class="card" id="card-exterior">
       <h2>매장 외관 사진<span class="need" id="extNeed">필수</span></h2>
-      <p class="mute">간판과 입구가 함께 보이게, 매장 밖에서 정면으로 찍어주세요. 앱에서 손님에게 보여지는 사진이에요.</p>
+      <p class="mute">상호(간판)가 보이는 외부 전경을 찍어주세요. 손님이 매장 위치를 쉽게 찾을 수 있도록 앱에 보여지는 사진이에요. <b>정사각형(1:1)</b>으로 찍으면 가장 잘 보여요.</p>
+      <details class="example"><summary>예시 보기: 외관 사진이 앱에서 이렇게 보여요</summary><img src="exterior_example.jpg" alt="외관 사진 등록 전후 예시" loading="lazy"></details>
       <div class="pick">
         <label for="extCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
         <label for="extGal">🖼️<br>앨범에서 고르기<span>최대 5장</span></label>
@@ -121,9 +135,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <input type="file" id="extGal" accept="image/*" multiple class="hidden" data-kind="exterior">
       <div class="thumbs" id="th-exterior"></div>
     </div>
+    <div class="card" id="card-interior">
+      <h2>매장 내부 사진<span class="need opt">있으면</span></h2>
+      <p class="mute">매장 안 테이블 좌석이 보이게 찍어주세요. <b>정사각형(1:1)</b> 사진이 좋아요. 최대 9장까지 올릴 수 있어요.</p>
+      <div class="pick">
+        <label for="intCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
+        <label for="intGal">🖼️<br>앨범에서 고르기<span>최대 9장</span></label>
+      </div>
+      <input type="file" id="intCam" accept="image/*" capture="environment" class="hidden" data-kind="interior">
+      <input type="file" id="intGal" accept="image/*" multiple class="hidden" data-kind="interior">
+      <div class="thumbs" id="th-interior"></div>
+    </div>
     <div class="card" id="card-pos">
-      <h2>포스기 사진<span class="need opt">있으면</span></h2>
-      <p class="mute">카운터의 포스기가 잘 보이게 찍어주세요. 없으면 넘어가도 돼요.</p>
+      <h2>포스기 사진<span class="need imp">중요</span></h2>
+      <p class="mute">기기마다 프린터와 프로그램 설치 방법이 달라서 확인이 필요해요. <b>꼭 화면이 켜진 상태</b>로 찍어주세요. 포스기가 없으면 넘어가도 돼요.</p>
       <div class="pick">
         <label for="posCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
         <label for="posGal">🖼️<br>앨범에서 고르기<span>최대 5장</span></label>
@@ -133,8 +158,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div class="thumbs" id="th-pos"></div>
     </div>
     <div class="card" id="card-kiosk">
-      <h2>키오스크 사진<span class="need opt">있으면</span></h2>
-      <p class="mute">키오스크가 있으면 기기 전체가 보이게 <b>정면</b>과 <b>옆면</b>을 한 장씩 찍어주세요. 없으면 넘어가도 돼요.</p>
+      <h2>키오스크 사진<span class="need imp">중요</span></h2>
+      <p class="mute">키오스크가 있으면 <b>화면이 켜진 상태</b>로 기기 전체가 보이게 정면과 옆면을 한 장씩 찍어주세요. 없으면 넘어가도 돼요.</p>
       <div class="pick">
         <label for="kioCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
         <label for="kioGal">🖼️<br>앨범에서 고르기<span>최대 5장</span></label>
@@ -142,6 +167,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <input type="file" id="kioCam" accept="image/*" capture="environment" class="hidden" data-kind="kiosk">
       <input type="file" id="kioGal" accept="image/*" multiple class="hidden" data-kind="kiosk">
       <div class="thumbs" id="th-kiosk"></div>
+    </div>
+    <div class="card" id="card-extra">
+      <h2>추가 자료<span class="need opt">선택</span></h2>
+      <p class="mute">로고 이미지가 있으면 올려주세요. 메뉴 개별 설명은 다음 단계의 메뉴 확인 화면에서 적을 수 있어요.</p>
+      <textarea id="intro" maxlength="1000" placeholder="매장 소개 (선택) 예: 매일 아침 직접 굽는 빵과 스페셜티 원두를 쓰는 동네 카페예요." style="margin-top:12px"></textarea>
+      <div class="pick">
+        <label for="extraCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
+        <label for="extraGal">🖼️<br>앨범에서 고르기<span>최대 20장</span></label>
+      </div>
+      <input type="file" id="extraCam" accept="image/*" capture="environment" class="hidden" data-kind="extra">
+      <input type="file" id="extraGal" accept="image/*" multiple class="hidden" data-kind="extra">
+      <div class="thumbs" id="th-extra"></div>
     </div>
   </section>
 
@@ -220,13 +257,14 @@ const STAFF = q.get('staff') === '1';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TEMPS = ['HOT/ICE', 'HOT', 'ICE', '-'], STATES = ['판매중', '미판매'];
-const MAX = { exterior: 5, pos: 5, kiosk: 5, menu: 8 };
-const KLAB = { exterior: '외관', pos: '포스기', kiosk: '키오스크', menu: '메뉴판' };
-const RE = STAFF ? [] : (q.get('re') || '').split(',').filter(k => ['exterior', 'menu', 'pos', 'kiosk'].includes(k));
+const MAX = { exterior: 5, interior: 9, pos: 5, kiosk: 5, extra: 20, menu: 8 };
+const KLAB = { exterior: '외관', interior: '매장 내부', pos: '포스기', kiosk: '키오스크', extra: '추가 자료', menu: '메뉴판' };
+const PHOTO_KINDS = ['exterior', 'interior', 'pos', 'kiosk', 'extra'];
+const RE = STAFF ? [] : (q.get('re') || '').split(',').filter(k => KLAB[k]);
 const REMODE = RE.length > 0, RE_PHOTO = RE.filter(k => k !== 'menu');
 const KEY = 'passorder_menu_' + (S || 'preview') + (REMODE ? '_re_' + RE.join('') : '');
 let step = 1, menus = [], opts = [], notes = '', tab = 'menu', filt = 'all', touched = false;
-const photos = { exterior: [], pos: [], kiosk: [], menu: [] }; // { id, thumb, data(메뉴판만), state: up|ok|err, warn }
+const photos = { exterior: [], interior: [], pos: [], kiosk: [], extra: [], menu: [] }; // { id, thumb, data(메뉴판만), state: up|ok|err, warn }
 
 $('#storeName').textContent = N || (S ? '매장 ' + S : '');
 if (PREVIEW) $('#previewNote').classList.remove('hidden');
@@ -255,7 +293,7 @@ if (!S && !PREVIEW) {
 function save() {
   try {
     const keep = k => photos[k].filter(p => p.state === 'ok').map(p => ({ id: p.id, thumb: p.thumb, warn: p.warn }));
-    localStorage.setItem(KEY, JSON.stringify({ step: step === 3 ? 2 : step, menus, opts, notes, memo: $('#memo').value, exterior: keep('exterior'), pos: keep('pos'), kiosk: keep('kiosk'), menuCount: photos.menu.length, at: Date.now() }));
+    localStorage.setItem(KEY, JSON.stringify({ step: step === 3 ? 2 : step, menus, opts, notes, memo: $('#memo').value, intro: $('#intro').value, ...Object.fromEntries(PHOTO_KINDS.map(k => [k, keep(k)])), menuCount: photos.menu.length, at: Date.now() }));
   } catch (e) {}
 }
 function restore() {
@@ -263,7 +301,7 @@ function restore() {
   let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (!d || Date.now() - d.at > 14 * 864e5) return;
   if (d.step === 5) { show(5); $('#doneSum').textContent = '이미 제출하셨어요. 다시 보내려면 담당자에게 말씀해 주세요.'; return true; }
-  ['exterior', 'pos', 'kiosk'].forEach(k => photos[k] = (d[k] || []).map(p => ({ ...p, state: 'ok' })));
+  PHOTO_KINDS.forEach(k => photos[k] = (d[k] || []).map(p => ({ ...p, state: 'ok' }))); $('#intro').value = d.intro || '';
   menus = d.menus || []; opts = d.opts || []; notes = d.notes || ''; $('#memo').value = d.memo || '';
   renderThumbs();
   if (menus.length && d.step === 4) { render(); show(4); return true; }
@@ -275,8 +313,9 @@ function show(n) {
   step = n;
   ['s1', 's2', 's3', 's4', 's5'].forEach((id, i) => $('#' + id).classList.toggle('hidden', staffIdle || i + 1 !== n));
   $('#title').classList.toggle('hidden', staffIdle);
-  if (staffIdle) { $('.bar').classList.add('hidden'); document.querySelectorAll('.steps i').forEach(el => el.classList.remove('on')); return; }
-  document.querySelectorAll('.steps i').forEach((el, i) => el.classList.toggle('on', i < n));
+  ['#steps', '#pct', '#check'].forEach(x => $(x).classList.toggle('hidden', staffIdle || staffReview));
+  if (staffIdle) { $('.bar').classList.add('hidden'); return; }
+  renderProgress();
   $('#title').textContent = n === 1 ? '매장 사진 올리기' : n <= 3 ? '메뉴판 사진 올리기' : n === 4 ? '메뉴 확인하기' : '제출 완료';
   const next = $('#next'), back = $('#back');
   back.classList.toggle('hidden', !(n === 2 || n === 4) || (n === 2 && REMODE && !RE_PHOTO.length));
@@ -284,12 +323,12 @@ function show(n) {
   $('.bar').classList.toggle('hidden', n === 3 || n === 5);
   const busy = k => photos[k].some(p => p.state === 'up');
   if (n === 1 && REMODE) {
-    const up = RE_PHOTO.some(k => busy(k)), ok = RE_PHOTO.every(k => photos[k].some(p => p.state === 'ok'));
+    const up = RE_PHOTO.some(k => busy(k)), ok = RE_PHOTO.every(k => photos[k].some(p => p.state === 'ok') || (k === 'extra' && $('#intro').value.trim()));
     next.disabled = !ok || up;
     next.textContent = up ? '사진 올리는 중…' : !ok ? '사진을 올려주세요' : RE.includes('menu') ? '다음: 메뉴판 사진' : '다시 보내기';
   } else if (n === 1) {
     const ok = photos.exterior.some(p => p.state === 'ok') || STAFF;
-    const up = busy('exterior') || busy('pos') || busy('kiosk');
+    const up = PHOTO_KINDS.some(k => busy(k));
     next.disabled = !ok || up;
     next.textContent = up ? '사진 올리는 중…' : ok ? '다음: 메뉴판 사진' : '외관 사진을 올려주세요';
   }
@@ -349,7 +388,7 @@ async function addFiles(kind, list) {
   if (n) log('사진 올림', `${KLAB[kind]} ${n}장`);
 }
 function renderThumbs() {
-  ['exterior', 'pos', 'kiosk', 'menu'].forEach(k => {
+  [...PHOTO_KINDS, 'menu'].forEach(k => {
     $('#th-' + k).innerHTML = photos[k].map((p, i) => {
       const st = p.state === 'up' ? '<div class="st">올리는 중</div>' : p.state === 'err' ? `<div class="st b">${esc(p.err)} · 눌러서 빼기</div>` : p.warn ? `<div class="st w">${esc(p.warn)}</div>` : '';
       return `<div class="thumb ${p.state === 'up' ? 'up' : ''}"><img alt="사진 ${i + 1}" src="${p.thumb}">${p.state === 'up' ? '' : `<button class="x" aria-label="사진 빼기" data-k="${k}" data-i="${i}">×</button>`}${st}</div>`;
@@ -357,6 +396,24 @@ function renderThumbs() {
   });
   if (step <= 2) show(step);
 }
+/* ── 진행 단계 · 자료 체크리스트 ── */
+function renderProgress() {
+  const st = step <= 1 ? 1 : step <= 3 ? 2 : step === 4 ? 3 : 4;
+  document.querySelectorAll('#steps li').forEach((el, i) => { el.classList.toggle('on', i < st); el.classList.toggle('cur', i + 1 === st); el.setAttribute('aria-current', i + 1 === st ? 'step' : 'false'); });
+  const okN = k => photos[k].filter(p => p.state === 'ok').length;
+  const items = [
+    ['외관', okN('exterior'), true], ['매장 내부', okN('interior')], ['포스기', okN('pos'), 'imp'], ['키오스크', okN('kiosk'), 'imp'],
+    ['추가 자료', okN('extra') + ($('#intro').value.trim() ? 1 : 0), false, true], ['메뉴판', okN('menu') || (menus.length ? 1 : 0), true]
+  ];
+  if (step === 5) { $('#pct').textContent = '모든 단계를 마쳤어요.'; $('#check').innerHTML = ''; return; }
+  $('#pct').textContent = `${st}/4단계 · ${['매장 사진을 올리는 중', '메뉴판을 올리는 중', '메뉴를 확인하는 중'][st - 1]}`;
+  $('#check').innerHTML = items.map(([l, c, req, noCount]) => {
+    const cls = c ? 'ok' : req === true ? 'need' : '';
+    const tag = c ? (noCount ? '✓' : `✓ ${c}장`) : req === true ? '필수' : req === 'imp' ? '중요' : '선택';
+    return `<li class="${cls}">${esc(l)} ${tag}</li>`;
+  }).join('');
+}
+$('#intro').addEventListener('input', () => { if (step <= 4) renderProgress(); });
 function flash(t) { const n = $('#next'); n.textContent = t; setTimeout(() => show(step), 2500); }
 document.querySelectorAll('input[type=file]').forEach(el => el.onchange = e => { addFiles(el.dataset.kind, [...e.target.files]); e.target.value = ''; });
 document.querySelector('.wrap').addEventListener('click', e => {
@@ -452,6 +509,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab =
 document.querySelectorAll('.filter button').forEach(b => b.onclick = () => { filt = b.dataset.f; document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x === b)); render(); });
 $('#add').onclick = () => { if (tab === 'menu') menus.push({ category: menus.at(-1)?.category || '', name: '', temp: 'HOT/ICE', size: '-', price: '', status: '판매중', desc: '', check: '' }); else opts.push({ category: opts.at(-1)?.category || '', name: '', price: 0, required: 'N', link: '', check: '' }); filt = 'all'; render(); edited(); setTimeout(() => { const all = $('#list').querySelectorAll('.item'); all[all.length - 1]?.querySelector('input')?.focus(); }, 0); };
 $('#memo').addEventListener('input', () => save());
+$('#intro').addEventListener('input', () => { save(); if (REMODE && step === 1) show(1); });
 
 /* ── 제출 ── */
 async function submit() {
@@ -459,10 +517,10 @@ async function submit() {
   if (b) { filt = 'chk'; document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x.dataset.f === 'chk')); render(); $('#next').textContent = `빨간 칸 ${b}개를 먼저 고쳐주세요`; setTimeout(() => show(4), 2500); return; }
   const next = $('#next'); next.disabled = true; next.textContent = '보내는 중…';
   try {
-    const res = REMODE ? await api({ action: 'resubmit', kinds: RE, menus, options: opts })
-      : await api({ action: 'submit', menus, options: opts, memo: $('#memo').value.trim() });
+    const res = REMODE ? await api({ action: 'resubmit', kinds: RE, menus, options: opts, intro: $('#intro').value.trim() })
+      : await api({ action: 'submit', menus, options: opts, memo: $('#memo').value.trim(), intro: $('#intro').value.trim() });
     if (!res.ok) throw new Error(res.error);
-    $('#doneSum').textContent = `외관 ${photos.exterior.length}장 · 포스기 ${photos.pos.length}장 · 키오스크 ${photos.kiosk.length}장 · 메뉴 ${menus.length}개 · 옵션 ${opts.length}개`;
+    $('#doneSum').textContent = `${PHOTO_KINDS.filter(k => photos[k].length).map(k => `${KLAB[k]} ${photos[k].length}장`).join(' · ')} · 메뉴 ${menus.length}개 · 옵션 ${opts.length}개`;
     if (STAFF) { $('#stMsg').textContent = '제출본을 저장했어요. 엑셀을 받아 일괄 등록한 뒤 「등록 완료 처리」를 눌러주세요.'; show(4); }
     else show(5);
   } catch (e) { next.disabled = false; next.textContent = (e.message && e.message.length < 40 ? e.message : '전송 실패') + ', 다시 눌러주세요'; }
@@ -470,7 +528,7 @@ async function submit() {
 async function resubmitPhotos() {
   const next = $('#next'); next.disabled = true; next.textContent = '보내는 중…';
   try {
-    const res = await api({ action: 'resubmit', kinds: RE });
+    const res = await api({ action: 'resubmit', kinds: RE, intro: $('#intro').value.trim() });
     if (!res.ok) throw new Error(res.error);
     $('#doneSum').textContent = RE_PHOTO.map(k => `${KLAB[k]} ${photos[k].length}장`).join(' · ');
     show(5);
@@ -489,10 +547,10 @@ $('#stLoad').onclick = async () => {
     if (!r.ok) { if (/암호/.test(r.error || '')) { try { localStorage.removeItem('passorder_staff_key'); } catch (e) {} } return stMsg(r.error); }
     try { localStorage.setItem('passorder_staff_key', staffKey()); localStorage.setItem('passorder_staff_who', $('#staffWho').value.trim()); } catch (e) {} // 맞는 암호만 이 기기에 기억
     if (!r.menus.length && !r.options.length) return stMsg('아직 점주가 제출한 내용이 없어요.');
-    staffIdle = false; staffReview = true; dirty = false; load(r); review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
+    staffIdle = false; staffReview = true; dirty = false; load(r); staffIntro = r.intro || ''; review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
   } catch (e) { stMsg('불러오지 못했어요.'); }
 };
-let review = {}, decisions = {}, reasons = {}, lastPhotos = null;
+let review = {}, decisions = {}, reasons = {}, lastPhotos = null, staffIntro = '';
 function rvButtons(k) {
   const cur = decisions[k] || review[k] || '';
   const st = review[k] ? `<span class="rvst">현재: ${esc(review[k])}</span>` : '';
@@ -510,7 +568,7 @@ function renderStaffPhotos(ph) {
   };
   const changed = Object.keys(decisions).filter(k => decisions[k] !== review[k]).length;
   box.innerHTML = '<h2>제출된 사진 · 검수</h2><p class="mute">사진을 누르면 원본이 크게 열려요. 종류마다 승인/반려를 고르고 「검수 결과 보내기」를 누르세요. 반려한 항목은 사장님께 그 칸만 다시 올려 달라고 채널톡이 가요. 외관은 승인하면 백오피스에 저장돼요.</p>' +
-    ['exterior', 'menu', 'pos', 'kiosk'].map(sec).join('') +
+    ['exterior', 'interior', 'menu', 'pos', 'kiosk', 'extra'].map(sec).join('') + (staffIntro ? `<div style="margin-top:12px"><h3>매장 소개</h3><p style="white-space:pre-wrap;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">${esc(staffIntro)}</p></div>` : '') +
     `<button class="btn main" id="rvSend" style="width:100%;margin-top:14px" ${changed ? '' : 'disabled'}>${changed ? `검수 결과 보내기 (${changed}개)` : '바뀐 검수 결과 없음'}</button>`;
   box.classList.remove('hidden');
 }
@@ -579,7 +637,7 @@ const DEMO = { notes: '2번 사진 아래쪽이 잘려 있어요. 이어지는 �
   { category: '추가', name: '샷 추가', price: 500, required: 'N', link: '커피 전체' }] };
 
 if (REMODE) {
-  ['exterior', 'pos', 'kiosk'].forEach(k => $('#card-' + k).classList.toggle('hidden', !RE.includes(k)));
+  PHOTO_KINDS.forEach(k => $('#card-' + k).classList.toggle('hidden', !RE.includes(k)));
   $('#reNote').textContent = '📌 ' + RE.map(k => KLAB[k]).join(', ') + ' 사진만 다시 올려주시면 돼요. 나머지는 그대로 접수됐어요.';
   $('#reNote').classList.remove('hidden');
 }
