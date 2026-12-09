@@ -100,6 +100,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="row"><input type="password" id="staffKey" placeholder="운영팀 암호" style="flex:1 1 160px"><input type="text" id="staffWho" placeholder="처리자 이름" style="flex:1 1 120px"></div>
     <div class="row">
       <button class="btn sm" id="stLoad">점주 제출본 불러오기</button>
+      <button class="btn sm" id="stSave">메뉴 수정본 저장</button>
       <button class="btn sm" id="stXlsx">일괄 등록 엑셀 받기</button>
       <button class="btn sm" id="stDone">등록 완료 처리</button>
       <button class="btn sm" id="stSelf">직접 사진 올려 진행</button>
@@ -232,7 +233,7 @@ if (PREVIEW) $('#previewNote').classList.remove('hidden');
 if (STAFF) {
   $('#staffBox').classList.remove('hidden'); $('#extNeed').textContent = '운영팀은 선택'; $('#extNeed').classList.add('opt');
   try { $('#staffKey').value = localStorage.getItem('passorder_staff_key') || ''; $('#staffWho').value = localStorage.getItem('passorder_staff_who') || ''; } catch (e) {}
-  ['staffKey', 'staffWho'].forEach(id => $('#' + id).addEventListener('change', () => { try { localStorage.setItem(id === 'staffKey' ? 'passorder_staff_key' : 'passorder_staff_who', $('#' + id).value.trim()); } catch (e) {} }));
+  $('#staffWho').addEventListener('input', () => { try { localStorage.setItem('passorder_staff_who', $('#staffWho').value.trim()); } catch (e) {} });
 }
 let staffIdle = STAFF; // 운영팀 화면은 불러오기 전까지 사진 칸을 숨김
 let staffReview = false; // 제출본을 불러와 검수 중이면 아래 제출 버튼을 숨김
@@ -437,7 +438,8 @@ function render() {
   $('#list').innerHTML = html || '<p class="mute" style="text-align:center;padding:20px">확인할 항목이 없어요 👍</p>';
   save();
 }
-function edited() { if (!touched) { touched = true; log('확인·수정 중'); } }
+let dirty = false; // 운영팀이 고치고 아직 저장 안 함
+function edited() { if (STAFF) dirty = true; if (!touched) { touched = true; log('확인·수정 중'); } }
 $('#list').addEventListener('change', e => {
   const el = e.target.closest('[data-k]'); if (!el) return;
   const r = (tab === 'menu' ? menus : opts)[el.closest('.item').dataset.i]; const k = el.dataset.k;
@@ -484,9 +486,10 @@ $('#stLoad').onclick = async () => {
   stMsg('불러오는 중…');
   try {
     const r = await (await fetch(`${API}?action=get&s=${encodeURIComponent(S)}&staffKey=${encodeURIComponent(staffKey())}`)).json();
-    if (!r.ok) return stMsg(r.error);
+    if (!r.ok) { if (/암호/.test(r.error || '')) { try { localStorage.removeItem('passorder_staff_key'); } catch (e) {} } return stMsg(r.error); }
+    try { localStorage.setItem('passorder_staff_key', staffKey()); localStorage.setItem('passorder_staff_who', $('#staffWho').value.trim()); } catch (e) {} // 맞는 암호만 이 기기에 기억
     if (!r.menus.length && !r.options.length) return stMsg('아직 점주가 제출한 내용이 없어요.');
-    staffIdle = false; staffReview = true; load(r); review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
+    staffIdle = false; staffReview = true; dirty = false; load(r); review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
   } catch (e) { stMsg('불러오지 못했어요.'); }
 };
 let review = {}, decisions = {}, reasons = {}, lastPhotos = null;
@@ -526,8 +529,20 @@ document.addEventListener('click', async e => {
   stMsg('검수 결과를 보냈어요.' + (r.sent ? ' 채널톡: ' + r.sent : ''));
 });
 $('#stSelf').onclick = () => { staffIdle = false; staffReview = false; $('#staffPhotos').classList.add('hidden'); show(1); stMsg('사진을 올려 직접 진행해요. 제출하면 「등록 대기」로 기록돼요.'); };
+async function saveMenus() {
+  if (!staffKey()) { stMsg('운영팀 암호를 넣어주세요.'); return false; }
+  if (counts().b) { stMsg('빨간 칸을 먼저 고쳐주세요.'); return false; }
+  const btn = $('#stSave'); btn.disabled = true; stMsg('저장하는 중…');
+  const r = await api({ action: 'saveMenus', menus, options: opts, who: $('#staffWho').value.trim() }).catch(() => ({ ok: false, error: '저장하지 못했어요.' }));
+  btn.disabled = false;
+  if (!r.ok) { stMsg(r.error); return false; }
+  dirty = false; stMsg('수정본을 저장했어요. 다음에 불러오면 이 수정본이 떠요.'); return true;
+}
+$('#stSave').onclick = () => { if (!menus.length) return stMsg('먼저 제출본을 불러오세요.'); saveMenus(); };
+window.addEventListener('beforeunload', e => { if (STAFF && dirty) { e.preventDefault(); e.returnValue = ''; } });
 $('#stXlsx').onclick = async () => {
   if (!menus.length && !opts.length) return stMsg('먼저 사진을 읽거나 제출본을 불러오세요.');
+  if (dirty && staffReview && confirm('고친 내용이 아직 저장되지 않았어요. 저장하고 엑셀을 받을까요?') && !(await saveMenus())) return;
   if (counts().b) return stMsg('빨간 칸을 먼저 고쳐주세요. 그대로 올리면 등록이 실패해요.');
   if (!window.XLSX) { await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.mini.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); }).catch(() => {}); }
   if (!window.XLSX) return stMsg('엑셀 도구를 불러오지 못했어요.');
@@ -542,8 +557,12 @@ $('#stXlsx').onclick = async () => {
 };
 $('#stDone').onclick = async () => {
   if (!staffKey()) return stMsg('운영팀 암호를 넣어주세요.');
+  const left = Object.keys(review).filter(k => review[k] && review[k] !== '승인').map(k => `${KLAB[k]}(${review[k]})`);
+  if (left.length && !confirm(`아직 승인되지 않은 항목이 있어요: ${left.join(', ')}\n그래도 등록 완료로 처리할까요?`)) return;
+  const btn = $('#stDone'); btn.disabled = true; stMsg('처리하는 중…');
   const r = await api({ action: 'done', who: $('#staffWho').value.trim() }).catch(() => ({ ok: false, error: '처리하지 못했어요.' }));
-  stMsg(r.ok ? '등록 완료로 기록했어요. 슬랙 스레드에도 남겼어요.' : r.error);
+  btn.disabled = false;
+  stMsg(r.ok ? (r.already ? '이미 등록 완료된 매장이에요.' : '등록 완료로 기록했어요. 슬랙 스레드에도 남겼어요.') : r.error);
 };
 
 /* ── 미리보기용 예시 ── */
