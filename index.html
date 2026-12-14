@@ -110,7 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
   <div id="staffBox" class="staff hidden">
     <b>운영팀 화면</b>
-    <div class="row"><input type="password" id="staffKey" placeholder="운영팀 암호" style="flex:1 1 160px"><input type="text" id="staffWho" placeholder="처리자 이름" style="flex:1 1 120px"></div>
+    <div class="row"><input type="password" id="staffKey" placeholder="운영팀 암호" style="flex:1 1 160px"><input type="text" id="staffWho" placeholder="처리자 이름 (개인 암호면 자동)" style="flex:1 1 120px"></div>
     <div class="row">
       <button class="btn sm" id="stLoad">점주 제출본 불러오기</button>
       <button class="btn sm" id="stSave">메뉴 수정본 저장</button>
@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="mute">기기마다 프린터와 프로그램 설치 방법이 달라서 확인이 필요해요. <b>꼭 화면이 켜진 상태</b>로 찍어주세요. 포스기가 없으면 넘어가도 돼요.</p>
       <div class="pick">
         <label for="posCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
-        <label for="posGal">🖼️<br>앨범에서 고르기<span>최대 5장</span></label>
+        <label for="posGal">🖼️<br>앨범에서 고르기<span>여러 장 가능</span></label>
       </div>
       <input type="file" id="posCam" accept="image/*" capture="environment" class="hidden" data-kind="pos">
       <input type="file" id="posGal" accept="image/*" multiple class="hidden" data-kind="pos">
@@ -162,7 +162,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="mute">키오스크가 있으면 <b>화면이 켜진 상태</b>로 기기 전체가 보이게 정면과 옆면을 한 장씩 찍어주세요. 없으면 넘어가도 돼요.</p>
       <div class="pick">
         <label for="kioCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
-        <label for="kioGal">🖼️<br>앨범에서 고르기<span>최대 5장</span></label>
+        <label for="kioGal">🖼️<br>앨범에서 고르기<span>여러 장 가능</span></label>
       </div>
       <input type="file" id="kioCam" accept="image/*" capture="environment" class="hidden" data-kind="kiosk">
       <input type="file" id="kioGal" accept="image/*" multiple class="hidden" data-kind="kiosk">
@@ -257,7 +257,7 @@ const STAFF = q.get('staff') === '1';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TEMPS = ['HOT/ICE', 'HOT', 'ICE', '-'], STATES = ['판매중', '미판매'];
-const MAX = { exterior: 5, interior: 9, pos: 5, kiosk: 5, extra: 20, menu: 8 };
+const MAX = { exterior: 5, interior: 9, pos: 100, kiosk: 100, extra: 20, menu: 8 };
 const KLAB = { exterior: '외관', interior: '매장 내부', pos: '포스기', kiosk: '키오스크', extra: '추가 자료', menu: '메뉴판' };
 const PHOTO_KINDS = ['exterior', 'interior', 'pos', 'kiosk', 'extra'];
 const RE = STAFF ? [] : (q.get('re') || '').split(',').filter(k => KLAB[k]);
@@ -546,8 +546,9 @@ $('#stLoad').onclick = async () => {
     const r = await (await fetch(`${API}?action=get&s=${encodeURIComponent(S)}&staffKey=${encodeURIComponent(staffKey())}`)).json();
     if (!r.ok) { if (/암호/.test(r.error || '')) { try { localStorage.removeItem('passorder_staff_key'); } catch (e) {} } return stMsg(r.error); }
     try { localStorage.setItem('passorder_staff_key', staffKey()); localStorage.setItem('passorder_staff_who', $('#staffWho').value.trim()); } catch (e) {} // 맞는 암호만 이 기기에 기억
+    if (r.staffName) { $('#staffWho').value = r.staffName; $('#staffWho').readOnly = true; try { localStorage.setItem('passorder_staff_who', r.staffName); } catch (e) {} }  // 사람별 암호: 이름 자동
     if (!r.menus.length && !r.options.length) return stMsg('아직 점주가 제출한 내용이 없어요.');
-    staffIdle = false; staffReview = true; dirty = false; load(r); staffIntro = r.intro || ''; review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
+    staffIdle = false; staffReview = true; dirty = false; load(r); staffIntro = r.intro || ''; review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.staffName ? r.staffName + '님, ' : ''}${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
   } catch (e) { stMsg('불러오지 못했어요.'); }
 };
 let review = {}, decisions = {}, reasons = {}, lastPhotos = null, staffIntro = '';
