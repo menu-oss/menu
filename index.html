@@ -76,6 +76,15 @@ p{margin:0}.mute{color:var(--mute);font-size:14px}
 .item .del{min-height:40px;border:0;background:none;color:var(--mute);font-size:20px}
 .item .note{font-size:13px;color:#8a5a00;margin-top:6px}
 .item .link{font-size:13px;color:var(--mute);margin-top:6px}
+.lk{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:0 0 8px}
+.lk .lkh{display:flex;align-items:center;gap:8px;font-size:14px}
+.lk .lkh b{color:var(--acc)}.lk.none .lkh b{color:#b4232a}
+.lk .lkh button{margin-left:auto;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600}
+.lk .lks{font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.lk .lkb{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;max-height:340px;overflow:auto}
+.lk .lkc{font-size:13px;font-weight:700;margin:8px 0 2px}
+.lk label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px}
+.lk input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none}
 .item.b .note{color:#b4232a}
 .item .more{margin-top:6px}
 textarea{min-height:84px;padding:10px;resize:vertical}
@@ -458,7 +467,10 @@ function issues(r, kind, dupNames) {
     if (!String(r.category).trim()) bad.push('카테고리를 적어주세요');
     if (dupNames.has(String(r.name).trim())) bad.push('같은 이름의 메뉴가 또 있어요');
     if (String(r.desc).length > 300) warn.push('설명은 300자까지예요');
-  } else if (opts.some(x => x.category === r.category && x.required !== r.required)) bad.push('같은 묶음 안에서 필수/선택을 맞춰주세요');
+  } else {
+    if (opts.some(x => x.category === r.category && x.required !== r.required)) bad.push('같은 묶음 안에서 필수/선택을 맞춰주세요');
+    if (menus.length && !lkGet(r.category).length) warn.push('위 「고르기」로 이 옵션을 붙일 메뉴를 골라 주세요');
+  }
   if (String(r.check).trim()) warn.push(r.check);
   return { bad, warn };
 }
@@ -468,6 +480,32 @@ function counts() {
   menus.forEach(m => { const p = issues(m, 'menu', d); if (p.bad.length) b++; else if (p.warn.length) w++; });
   opts.forEach(o => { const p = issues(o, 'opt', d); if (p.bad.length) b++; else if (p.warn.length) w++; });
   return { b, w };
+}
+/* ── 옵션–메뉴 연결 (옵션 묶음 단위) ── */
+const lkOpen = new Set();
+const lkNames = link => String(link || '').replace(/^연결:\s*/, '').split('|').map(x => x.trim()).filter(Boolean);
+function lkGet(cat) {  // 그 묶음에 연결된 메뉴 이름들 (정확히 같은 이름만, 옛날 설명글이면 카테고리·이름이 들어간 메뉴로 추정)
+  const raw = (opts.find(o => o.category === cat && o.link) || {}).link || '';
+  const names = new Set(menus.map(m => String(m.name).trim()).filter(Boolean));
+  const exact = lkNames(raw).filter(x => names.has(x));
+  if (exact.length || /\|/.test(raw) || !raw) return exact;
+  const t = raw.replace(/\s/g, '');
+  return menus.filter(m => (m.category && t.includes(String(m.category).replace(/\s/g, ''))) || (m.name && t.includes(String(m.name).replace(/\s/g, '')))).map(m => String(m.name).trim());
+}
+function lkSet(cat, list) { const v = [...new Set(list)].join(' | '); opts.filter(o => o.category === cat).forEach(o => o.link = v); }
+function lkPanel(cat) {
+  const sel = new Set(lkGet(cat)), open = lkOpen.has(cat);
+  const shown = [...sel].slice(0, 6).join(', ') + (sel.size > 6 ? ` 외 ${sel.size - 6}개` : '');
+  let body = '';
+  if (open) {
+    const byCat = {}; menus.forEach(m => { const c = m.category || '카테고리 없음'; (byCat[c] = byCat[c] || []).push(String(m.name).trim()); });
+    body = '<div class="lkb">' + Object.keys(byCat).map(c => {
+      const list = byCat[c].filter(Boolean), all = list.length && list.every(n => sel.has(n));
+      return `<div class="lkc"><label><input type="checkbox" data-lkcat="${esc(c)}" data-lkg="${esc(cat)}"${all ? ' checked' : ''}>${esc(c)} 전체</label></div>` +
+        list.map(n => `<label><input type="checkbox" data-lkm="${esc(n)}" data-lkg="${esc(cat)}"${sel.has(n) ? ' checked' : ''}>${esc(n)}</label>`).join('');
+    }).join('') + '</div>';
+  }
+  return `<div class="lk${sel.size ? '' : ' none'}"><div class="lkh">🔗 이 옵션을 붙일 메뉴 <b>${sel.size ? sel.size + '개' : '아직 없음'}</b><button type="button" data-lkopen="${esc(cat)}">${open ? '닫기' : '고르기'}</button></div>${sel.size && !open ? `<div class="lks">${esc(shown)}</div>` : ''}${body}</div>`;
 }
 const opt = (list, v, lab = x => x) => list.map(o => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(lab(o))}</option>`).join('');
 function render() {
@@ -479,7 +517,7 @@ function render() {
   rows.forEach((r, i) => {
     const p = issues(r, tab, d); const cls = p.bad.length ? 'b' : p.warn.length ? 'w' : '';
     if (filt === 'chk' && !cls) return;
-    if (r.category !== lastCat) { html += `<div class="cat">${esc(r.category || '카테고리 없음')}${tab === 'opt' ? (r.required === 'Y' ? ' · 필수 선택' : ' · 선택') : ''}</div>`; lastCat = r.category; }
+    if (r.category !== lastCat) { html += `<div class="cat">${esc(r.category || '카테고리 없음')}${tab === 'opt' ? (r.required === 'Y' ? ' · 필수 선택' : ' · 선택') : ''}</div>` + (tab === 'opt' ? lkPanel(r.category) : ''); lastCat = r.category; }
     const note = [...p.bad, ...p.warn].join(' · ');
     if (tab === 'menu') html += `<div class="item ${cls}" data-i="${i}">
       <div class="r"><input class="name" data-k="name" value="${esc(r.name)}" aria-label="메뉴명" placeholder="메뉴명"><input class="price" data-k="price" inputmode="numeric" value="${esc(r.price)}" aria-label="가격" placeholder="가격"></div>
@@ -489,7 +527,6 @@ function render() {
     else html += `<div class="item ${cls}" data-i="${i}">
       <div class="r"><input class="name" data-k="name" value="${esc(r.name)}" aria-label="옵션명" placeholder="옵션명"><input class="price" data-k="price" inputmode="numeric" value="${esc(r.price)}" aria-label="추가 가격" placeholder="추가 가격"></div>
       <div class="r2" style="grid-template-columns:1fr 104px 32px"><input data-k="category" value="${esc(r.category)}" aria-label="옵션 묶음" placeholder="묶음 (예: 추가)"><select data-k="required" aria-label="필수 여부">${opt(['Y', 'N'], r.required, x => x === 'Y' ? '필수 선택' : '선택')}</select><button class="del" data-del aria-label="삭제">×</button></div>
-      ${r.link ? `<div class="link">연결할 메뉴: ${esc(r.link)}</div>` : ''}
       ${note ? `<div class="note">${esc(note)}</div>` : ''}</div>`;
   });
   $('#list').innerHTML = html || '<p class="mute" style="text-align:center;padding:20px">확인할 항목이 없어요 👍</p>';
@@ -502,7 +539,19 @@ $('#list').addEventListener('change', e => {
   const r = (tab === 'menu' ? menus : opts)[el.closest('.item').dataset.i]; const k = el.dataset.k;
   let v = el.value.trim(); if (k === 'price') { const n = toPrice(v); v = Number.isFinite(n) ? n : v; }
   if (k === 'required') opts.filter(o => o.category === r.category).forEach(o => o.required = v);
+  if (tab === 'menu' && k === 'name') { const old = String(r.name).trim(); if (old && v) opts.forEach(o => { const n = lkNames(o.link); if (n.includes(old)) o.link = n.map(x => x === old ? v : x).join(' | '); }); }  // 메뉴 이름을 바꾸면 옵션 연결도 따라감
   r[k] = v; if (k !== 'desc') r.check = ''; edited(); render();
+});
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('[data-lkopen]'); if (!b) return;
+  const c = b.dataset.lkopen; if (lkOpen.has(c)) lkOpen.delete(c); else { lkSet(c, lkGet(c)); lkOpen.add(c); } render();
+});
+$('#list').addEventListener('change', e => {
+  const el = e.target.closest('[data-lkm],[data-lkcat]'); if (!el) return;
+  const g = el.dataset.lkg, sel = new Set(lkGet(g));
+  const list = el.dataset.lkm ? [el.dataset.lkm] : menus.filter(m => (m.category || '카테고리 없음') === el.dataset.lkcat).map(m => String(m.name).trim());
+  list.forEach(n => el.checked ? sel.add(n) : sel.delete(n));
+  lkSet(g, [...sel]); edited(); render();
 });
 $('#list').addEventListener('click', e => { if (!e.target.closest('[data-del]')) return; (tab === 'menu' ? menus : opts).splice(+e.target.closest('.item').dataset.i, 1); edited(); render(); });
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); render(); });
@@ -611,7 +660,7 @@ $('#stXlsx').onclick = async () => {
   const w2 = XLSX.utils.aoa_to_sheet([['옵션카테고리', '옵션명', '가격', '필수여부'], ...opts.map(r => [r.category, r.name, toPrice(r.price), r.required === 'Y' ? '필수' : '선택'])]);
   XLSX.utils.book_append_sheet(wb, w1, '메뉴'); XLSX.utils.book_append_sheet(wb, w2, '옵션');
   XLSX.writeFile(wb, `일괄_등록_${(N || S).replace(/[\\/:*?"<>|]/g, '')}.xlsx`);
-  const links = opts.filter(o => o.link).map(o => `${o.category} → ${o.link}`).filter((v, i, a) => a.indexOf(v) === i);
+  const links = [...new Set(opts.map(o => o.category))].map(c => { const n = lkGet(c); return n.length ? `${c} → ${n.length}개 메뉴` : ''; }).filter(Boolean);
   stMsg('엑셀을 받았어요. 같은 메뉴명이 이미 있으면 덮어쓰기될 수 있으니 기존 메뉴가 있는 매장은 확인 후 올려주세요.' + (links.length ? ' 옵션 연결: ' + links.join(' / ') : ''));
 };
 $('#stDone').onclick = async () => {
