@@ -603,8 +603,8 @@ $('#stLoad').onclick = async () => {
 let review = {}, decisions = {}, reasons = {}, lastPhotos = null, staffIntro = '';
 function rvButtons(k) {
   const cur = decisions[k] || review[k] || '';
-  const st = review[k] ? `<span class="rvst">현재: ${esc(review[k])}</span>` : '';
-  return `<span class="rv"><button class="ok ${cur === '승인' ? 'on' : ''}" data-rv="${k}" data-d="승인">승인</button><button class="no ${cur === '반려' ? 'on' : ''}" data-rv="${k}" data-d="반려">반려</button></span>${st}`;
+  const st = review[k] ? `<span class="rvst">현재: ${esc(review[k] === '반려' ? '보완 요청' : review[k])}</span>` : '';
+  return `<span class="rv"><button class="ok ${cur === '승인' ? 'on' : ''}" data-rv="${k}" data-d="승인">승인</button><button class="no ${cur === '반려' ? 'on' : ''}" data-rv="${k}" data-d="반려">보완 요청</button></span>${st}`;
 }
 function renderStaffPhotos(ph) {
   const box = $('#staffPhotos'); lastPhotos = ph;
@@ -620,7 +620,7 @@ function renderStaffPhotos(ph) {
       (list.length ? `<div class="thumbs">${list.map((p, i) => `<a class="thumb" href="${esc(p.url)}" target="_blank" rel="noopener" title="원본 열기">${p.thumb ? `<img alt="${KLAB[k]} ${i + 1}" src="${p.thumb}">` : `<div class="st" style="position:static;height:100%;display:grid;place-items:center">원본 열기</div>`}</a>`).join('')}</div>` : '<p class="mute">없음</p>') + '</div>';
   };
   const changed = Object.keys(decisions).filter(k => decisions[k] !== review[k]).length;
-  box.innerHTML = '<h2>제출된 사진 · 검수</h2><p class="mute">사진을 누르면 원본이 크게 열려요. 종류마다 승인/반려를 고르고 「검수 결과 보내기」를 누르세요. 반려한 항목은 사장님께 그 칸만 다시 올려 달라고 채널톡이 가요. 외관·내부(외관이 없으면 로고)는 승인하면 백오피스 「매장 이미지」에 저장돼요.</p>' +
+  box.innerHTML = '<h2>제출된 사진 · 검수</h2><p class="mute">사진을 누르면 원본이 크게 열려요. 종류마다 승인/보완 요청을 고르고 「검수 결과 보내기」를 누르세요. 보완 요청한 항목은 사장님께 그 칸만 다시 올려 달라고 채널톡이 가요. 외관·내부(외관이 없으면 로고)는 승인하면 백오피스 「매장 이미지」에 저장돼요.</p>' +
     ['exterior', 'interior', 'menu', 'pos', 'kiosk', 'extra'].map(sec).join('') + (staffIntro ? `<div style="margin-top:12px"><h3>매장 소개</h3><p style="white-space:pre-wrap;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">${esc(staffIntro)}</p></div>` : '') +
     `<button class="btn main" id="rvSend" style="width:100%;margin-top:14px" ${changed ? '' : 'disabled'}>${changed ? `검수 결과 보내기 (${changed}개)` : '바뀐 검수 결과 없음'}</button>`;
   box.classList.remove('hidden');
@@ -632,7 +632,7 @@ document.addEventListener('click', async e => {
   if (e.target.id !== 'rvSend') return;
   const send = {}; Object.keys(decisions).forEach(k => { if (decisions[k] !== review[k]) send[k] = decisions[k]; });
   const rej = Object.keys(send).filter(k => send[k] === '반려');
-  if (rej.length && !confirm(`${rej.map(k => KLAB[k]).join(', ')} 반려 → 사장님께 다시 올려 달라는 채널톡이 가요. 보낼까요?`)) return;
+  if (rej.length && !confirm(`${rej.map(k => KLAB[k]).join(', ')} 보완 요청 → 사장님께 다시 올려 달라는 채널톡이 가요. 보낼까요?`)) return;
   e.target.disabled = true; e.target.textContent = '보내는 중…';
   const r = await api({ action: 'review', decisions: send, reasons, who: $('#staffWho').value.trim() }).catch(() => ({ ok: false, error: '보내지 못했어요' }));
   if (!r.ok) { stMsg(r.error); renderStaffPhotos(lastPhotos); return; }
