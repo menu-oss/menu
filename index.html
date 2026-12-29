@@ -82,6 +82,9 @@ p{margin:0}.mute{color:var(--mute);font-size:14px}
 .lk .lkh button{margin-left:auto;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600}
 .lk .lks{font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.45}
 .lk .lkb{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;max-height:340px;overflow:auto}
+.lk.one{border-style:solid;border-width:1px 0 0;border-radius:0;padding:6px 0 0;margin:8px 0 0;background:none}.lk.one .lkh{font-size:13px}.lk .lkw{color:#8a5a00;font-weight:600}
+.og{display:flex;gap:8px;align-items:center;margin:14px 0 6px}.og input{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font:inherit;font-size:16px;font-weight:700;background:#fff;color:var(--ink)}.og span{font-size:13px;color:var(--mute);white-space:nowrap}
+.ogadd{width:100%;min-height:40px;margin:0 0 8px;border:1px dashed var(--line);border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink)}
 .lk .lkc{font-size:13px;font-weight:700;margin:8px 0 2px}
 .lk label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px}
 .lk input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none}
@@ -89,6 +92,27 @@ p{margin:0}.mute{color:var(--mute);font-size:14px}
 .item .more{margin-top:6px}
 textarea{min-height:84px;padding:10px;resize:vertical}
 .done{text-align:center;padding:30px 10px}
+.fld{display:block;margin-top:12px;font-size:14px;font-weight:600}
+.fld input,.fld select{display:block;width:100%;min-height:48px;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+.steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 104px 44px;gap:6px;margin-top:8px}
+.trow input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.trow button,.addrow{min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.addrow{width:100%;margin-top:8px;font-weight:600}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) 96px 88px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.tm .nm{font-weight:600;font-size:15px;line-height:1.35}.tm .nm small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.tm input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:16px;text-align:right;background:#fff;color:var(--ink)}
+.tm button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tm.chg input{border-color:var(--acc);background:var(--accs);font-weight:700}
+.tm.off .nm{text-decoration:line-through;color:var(--mute)}.tm.off input{opacity:.4}.tm.off button{background:var(--ink);border-color:var(--ink);color:#fff}
+.recap{margin:10px 0 0;padding:0;list-style:none;font-size:14px}.recap li{padding:8px 0;border-top:1px solid var(--line)}.recap b{display:block}
+.agree{display:flex;align-items:center;gap:10px;min-height:52px;margin-top:10px;padding:0 12px;border:1px solid var(--acc);border-radius:10px;font-weight:700;cursor:pointer}.agree input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.pickbar{background:#1d2026;color:#fff;border-radius:14px;padding:12px;margin-bottom:12px;font-size:14px}.pickbar select{display:block;width:100%;min-height:46px;margin-top:6px;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.tg{border:1px solid var(--line);border-radius:12px;margin-top:8px;padding:0 12px}.tg summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;cursor:pointer;font-weight:700;list-style:none}.tg summary::-webkit-details-marker{display:none}
+.tg summary small{font-weight:400;font-size:13px;color:var(--mute);text-align:right}.tg summary small.w{color:var(--acc);font-weight:700}.tg summary small::after{content:" ▾"}.tg[open] summary small::after{content:" ▴"}
+.catoff{width:100%;min-height:44px;margin-bottom:8px;border:1px dashed var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#tmFind{width:100%;min-height:48px;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.glist{margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5}.glist li{padding:6px 0;border-top:1px solid var(--line)}
 .done .ok{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 14px}
 .staff{background:#1d2026;color:#fff;border-radius:14px;padding:12px;margin-bottom:12px;display:grid;gap:8px}
 .staff .row{display:flex;gap:6px;flex-wrap:wrap}
@@ -116,6 +140,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
   <div id="reNote" class="notes hidden"></div>
   <div id="previewNote" class="preview hidden">미리보기 화면이에요. AI 대신 예시 데이터로 움직이고, 기록은 남지 않아요.</div>
+  <div id="pickBar" class="pickbar hidden"><b>담당자가 고르는 칸 (예시)</b><br>템플릿을 바꾸면 아래 사장님 화면의 메뉴가 바뀌어요. 사장님께는 이 칸이 보이지 않아요.
+    <select id="pickBrand" aria-label="템플릿 선택"><option value="">선택 안 함 (메뉴 없이 질문만)</option></select>
+  </div>
 
   <div id="staffBox" class="staff hidden">
     <b>운영팀 화면</b>
@@ -179,7 +206,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </div>
     <div class="card" id="card-extra">
       <h2>추가 자료<span class="need opt">선택</span></h2>
-      <p class="mute">로고 이미지가 있으면 올려주세요. <b>외관 사진이 없으면 로고가 대신 앱에 보여요.</b> 매장 소개는 앱의 매장 설명에 들어가요. 메뉴 개별 설명은 다음 단계의 메뉴 확인 화면에서 적을 수 있어요.</p>
+      <p class="mute">로고 이미지가 있으면 올려주세요. <b>외관 사진이 없으면 로고가 대신 앱에 보여요.</b> 매장 소개는 앱의 매장 설명에 들어가요.<span id="descHint"> 메뉴 개별 설명은 다음 단계의 메뉴 확인 화면에서 적을 수 있어요.</span></p>
       <textarea id="intro" maxlength="1000" placeholder="매장 소개 (선택) 예: 매일 아침 직접 굽는 빵과 스페셜티 원두를 쓰는 동네 카페예요." style="margin-top:12px"></textarea>
       <div class="pick">
         <label for="extraCam">📷<br>사진 찍기<span>카메라로 바로</span></label>
@@ -222,6 +249,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <!-- 4. 확인 -->
   <section id="s4" class="hidden">
     <div class="card hidden" id="staffPhotos"></div>
+    <div id="menuPart">
     <div class="card" style="padding:14px 16px">
       <h2>읽은 메뉴를 확인해 주세요</h2>
       <p class="mute">틀린 이름이나 가격은 눌러서 바로 고칠 수 있어요. <b style="color:#8a5a00">노란 칸</b>은 AI가 확실하지 않은 부분, <b style="color:#b4232a">빨간 칸</b>은 꼭 고쳐야 하는 부분이에요. 고치지 않고 제출해도 담당자가 한 번 더 확인해요.</p>
@@ -236,6 +264,78 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <h2>담당자에게 남길 말 (선택)</h2>
       <textarea id="memo" placeholder="예: 시즌 메뉴는 빼주세요 / 샷 추가는 모든 커피에 연결해 주세요"></textarea>
     </div>
+    </div>
+  </section>
+
+  <!-- 템플릿 매장: 등록될 메뉴 확인 -->
+  <section id="s7" class="hidden">
+    <div class="card">
+      <h2>우리 매장 메뉴 확인<span class="need">필수</span></h2>
+      <p class="mute">우리 매장 메뉴가 아래처럼 등록될 예정이에요. 다른 점이 있으면 <b>여기서 바로 고쳐 주세요.</b></p>
+      <ul class="tips"><li>카테고리를 누르면 메뉴와 가격이 펼쳐져요.</li><li>가격이 다르면 숫자를 고쳐 주세요.</li><li>안 파는 메뉴는 「안 팔아요」를 눌러 주세요.</li><li>다른 점이 없으면 그대로 다음으로 넘어가세요.</li><li>지금 확인해 주시면 메뉴 검수를 다시 요청드리지 않아요.</li></ul>
+      <div class="sum" id="tmSum" style="margin-top:12px"></div>
+      <input id="tmFind" type="search" maxlength="40" placeholder="메뉴 이름으로 찾기" aria-label="메뉴 이름으로 찾기">
+      <div id="tmList"></div>
+      <p class="mute hidden" id="tmNone" style="margin-top:12px">찾는 메뉴가 없어요. 아래에서 추가해 주세요.</p>
+    </div>
+    <div class="card">
+      <h2>목록에 없는 메뉴<span class="need opt">있으면</span></h2>
+      <p class="mute">우리 매장에서만 파는 메뉴가 있으면 이름과 가격을 적어 주세요.</p>
+      <div id="tmAdds"></div>
+      <button type="button" class="addrow" id="tmAddBtn">+ 메뉴 추가</button>
+    </div>
+  </section>
+
+  <!-- 템플릿 매장: 할인·전달사항 (메뉴판·메뉴 확인 대신) -->
+  <section id="s6" class="hidden">
+    <div class="card hidden" id="toCard">
+      <h2>포장 할인<span class="need">필수</span></h2>
+      <p id="toInfo" style="margin-top:8px;font-weight:700"></p>
+      <ul class="glist" id="toList"></ul>
+      <label class="fld">우리 매장과 같나요?<select id="toA"><option value="">선택해 주세요</option><option>같아요</option><option>달라요</option></select></label>
+      <label class="fld hidden" id="toBox">어떤 점이 다른가요?<input id="toD" maxlength="300" placeholder="예: 포장 할인은 500원이에요"></label>
+    </div>
+    <div class="card" id="togoCard">
+      <h2>포장 할인<span class="need">필수</span></h2>
+      <p class="mute">손님이 포장(테이크아웃)하면 매장 가격보다 할인해 주시나요?</p>
+      <label class="fld">포장 할인 여부
+        <select id="togo"><option value="">선택해 주세요</option><option value="없음">없음</option><option value="있음">있음</option></select>
+      </label>
+      <div id="togoMore" class="hidden">
+        <label class="fld">할인 방식
+          <select id="togoScope"><option value="">선택해 주세요</option><option value="전체 메뉴">전체 메뉴 같은 금액</option><option value="메뉴별">일부 메뉴만 / 메뉴마다 금액이 달라요</option></select>
+        </label>
+        <label class="fld hidden" id="togoAmtBox">할인 금액 (원)<input id="togoAmt" inputmode="numeric" maxlength="9" placeholder="예: 500"></label>
+        <div class="hidden" id="togoRowsBox">
+          <p class="mute" style="margin-top:12px">할인되는 메뉴와 할인 금액을 한 줄씩 적어 주세요. 적지 않은 메뉴는 할인하지 않아요.</p>
+          <div id="togoRows"></div>
+          <button type="button" class="addrow" id="togoAdd">+ 메뉴 추가</button>
+        </div>
+      </div>
+    </div>
+    <div class="card hidden" id="askCard">
+      <h2><span id="askTitle">메뉴 확인</span><span class="need">필수</span></h2>
+      <p class="mute" id="askSub">메뉴는 프랜차이즈 공통 메뉴로 준비해 드려요. 우리 매장과 다른 점만 알려 주세요.</p>
+      <div id="askList"></div>
+    </div>
+    <div class="card hidden" id="npCard">
+      <h2>적립 불가 메뉴<span class="need">필수</span></h2>
+      <p class="mute">아래 메뉴는 손님이 주문해도 적립되지 않아요. 우리 매장도 같은지 확인해 주세요.</p>
+      <ul class="glist" id="npList"></ul>
+      <label class="fld">우리 매장과 같나요?<select id="npA"><option value="">선택해 주세요</option><option>같아요</option><option>달라요</option></select></label>
+      <label class="fld hidden" id="npBox">어떤 점이 다른가요?<input id="npD" maxlength="300" placeholder="예: 텀블러도 적립 불가예요"></label>
+    </div>
+    <div class="card">
+      <h2>기타 전달사항<span class="need opt">선택</span></h2>
+      <p class="mute">더 알려 주실 내용이 있으면 적어 주세요.</p>
+      <textarea id="tplMemo" maxlength="500" placeholder="예: 1월 5일부터 영업해요" style="margin-top:12px"></textarea>
+    </div>
+    <div class="card hidden" id="recapCard">
+      <h2>마지막으로 확인해 주세요<span class="need">필수</span></h2>
+      <p class="mute">이 내용으로 등록을 준비해요. 고칠 곳이 있으면 「이전」을 누르거나 위에서 바꿔 주세요.</p>
+      <ul class="recap" id="recap"></ul>
+      <label class="agree"><input type="checkbox" id="tmOk">위 내용이 모두 맞아요</label>
+    </div>
   </section>
 
   <!-- 5. 완료 -->
@@ -243,7 +343,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="card done">
       <div class="ok">✓</div>
       <h2>제출이 끝났어요</h2>
-      <p class="mute">담당자가 확인한 뒤 패스오더에 메뉴와 매장 사진을 등록해 드려요.<br>등록이 끝나면 따로 안내드릴게요.</p>
+      <p class="mute"><span id="doneMsg">담당자가 확인한 뒤 패스오더에 메뉴와 매장 사진을 등록해 드려요.</span><br>등록이 끝나면 따로 안내드릴게요.</p>
       <p class="mute" id="doneSum" style="margin-top:10px"></p>
     </div>
   </section>
@@ -254,6 +354,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <button class="btn main" id="next" disabled>외관 사진을 올려주세요</button>
 </div></div>
 
+<script>if (/[?&]preview=1/.test(location.search) && /[?&]menus=1/.test(location.search)) document.write('<script src="preview_menus.js"><\/script>');</script>
 <script>
 (() => {
 // ▼ Apps Script 웹 앱 주소 (배포 후 여기에 붙여넣기)
@@ -271,8 +372,13 @@ const KLAB = { exterior: '외관', interior: '매장 내부', pos: '포스기', 
 const PHOTO_KINDS = ['exterior', 'interior', 'pos', 'kiosk', 'extra'];
 const RE = STAFF ? [] : (q.get('re') || '').split(',').filter(k => KLAB[k]);
 const REMODE = RE.length > 0, RE_PHOTO = RE.filter(k => k !== 'menu');
-const KEY = 'passorder_menu_' + (S || 'preview') + (REMODE ? '_re_' + RE.join('') : '');
+const KEY = 'passorder_menu_' + (S || 'preview') + (PREVIEW && q.get('tpl') === '1' ? '_tpl' + (q.get('menus') === '1' ? '_menus' : '') : '') + (REMODE ? '_re_' + RE.join('') : '');
 let step = 1, menus = [], opts = [], notes = '', tab = 'menu', filt = 'all', touched = false;
+let TPL = false;    // 템플릿 매장: 메뉴판·메뉴 확인 대신 「할인·전달사항」 (서버가 「매장링크」 매장 구분을 보고 알려 줌)
+let rvTpl = false;  // 운영팀이 불러온 제출본이 템플릿 매장 제출본인지
+let togoRows = [{ m: '', a: '' }];  // 메뉴별 포장 할인 { m: 메뉴, a: 금액 }
+let tm = null, tmEd = {}, tmAdds = [], tmSeen = false, tmAgreed = '';  // 템플릿 메뉴 { toAmt, ver, items: [{ c, n, p, np, to }] } · 고친 값 { 번호: { p, off } } · 추가 메뉴 · 확인한 내용
+let asks = [], askAns = {};  // 템플릿 매장 확인 질문(서버가 브랜드에 맞춰 보내 줌)과 답 { 질문: { a, d } }
 const photos = { exterior: [], interior: [], pos: [], kiosk: [], extra: [], menu: [] }; // { id, thumb, data(메뉴판만), state: up|ok|err, warn }
 
 $('#storeName').textContent = N || (S ? '매장 ' + S : '');
@@ -287,7 +393,7 @@ let staffReview = false; // 제출본을 불러와 검수 중이면 아래 제�
 const staffKey = () => STAFF ? $('#staffKey').value.trim() : '';
 
 async function api(body) {
-  if (PREVIEW) { await new Promise(r => setTimeout(r, 300)); return { ok: true, id: 'demo' + Math.random() }; }
+  if (PREVIEW) { await new Promise(r => setTimeout(r, 300)); return { ok: true, id: 'demo' + Math.random(), kind: q.get('tpl') === '1' ? '템플릿' : '일반', asks: q.get('tpl') === '1' ? demoAsks() : [], menus: q.get('tpl') === '1' ? demoMenus() : null, ...(body.action === 'review' ? { review: { ...review, ...body.decisions } } : {}) }; }
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ s: S, n: N, staffKey: staffKey(), ...body }) });
   return r.json();
 }
@@ -302,32 +408,211 @@ if (!S && !PREVIEW) {
 function save() {
   try {
     const keep = k => photos[k].filter(p => p.state === 'ok').map(p => ({ id: p.id, thumb: p.thumb, warn: p.warn }));
-    localStorage.setItem(KEY, JSON.stringify({ step: step === 3 ? 2 : step, menus, opts, notes, memo: $('#memo').value, intro: $('#intro').value, ...Object.fromEntries(PHOTO_KINDS.map(k => [k, keep(k)])), menuCount: photos.menu.length, at: Date.now() }));
+    localStorage.setItem(KEY, JSON.stringify({ step: step === 3 ? 2 : step, menus, opts, notes, memo: $('#memo').value, tpl: TPL, togo: $('#togo').value, togoAmt: $('#togoAmt').value, togoScope: $('#togoScope').value, asks, askAns, togoRows, tm, tmEd, tmAdds, tmSeen, npA: $('#npA').value, npD: $('#npD').value, toA: $('#toA').value, toD: $('#toD').value, tplMemo: $('#tplMemo').value, intro: $('#intro').value, ...Object.fromEntries(PHOTO_KINDS.map(k => [k, keep(k)])), menuCount: photos.menu.length, at: Date.now() }));
   } catch (e) {}
 }
 function restore() {
   if (STAFF) return;
   let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (!d || Date.now() - d.at > 14 * 864e5) return;
+  TPL = !!d.tpl; $('#togo').value = d.togo || ''; $('#togoAmt').value = d.togoAmt || ''; $('#togoScope').value = d.togoScope || ''; togoRows = Array.isArray(d.togoRows) && d.togoRows.length ? d.togoRows : [{ m: '', a: '' }]; renderRows(); tmEd = d.tmEd || {}; tmAdds = d.tmAdds || []; tmSeen = !!d.tmSeen; tm = d.tm || null; $('#npA').value = d.npA || ''; $('#npD').value = d.npD || ''; $('#toA').value = d.toA || ''; $('#toD').value = d.toD || ''; renderTm(); askAns = d.askAns || {}; setAsks(d.asks); $('#tplMemo').value = d.tplMemo || ''; applyTpl();
   if (d.step === 5) { show(5); $('#doneSum').textContent = '이미 제출하셨어요. 다시 보내려면 담당자에게 말씀해 주세요.'; return true; }
   PHOTO_KINDS.forEach(k => photos[k] = (d[k] || []).map(p => ({ ...p, state: 'ok' }))); $('#intro').value = d.intro || '';
   menus = d.menus || []; opts = d.opts || []; notes = d.notes || ''; $('#memo').value = d.memo || '';
   renderThumbs();
   if (menus.length && d.step === 4) { render(); show(4); return true; }
+  if (TPL) { show(d.step === 6 || (d.step === 7 && tm) ? d.step : 1); return true; }
   show(photos.exterior.length ? 2 : 1); return true;
+}
+
+/* ── 템플릿 매장 ── */
+function applyTpl() {   // 단계 이름과 안내 글만 바꿈
+  const names = TPL && tm ? ['매장 사진', '메뉴 확인', '할인·적립 확인', '제출 완료'] : TPL ? ['매장 사진', '할인·전달사항', '제출 완료'] : ['매장 사진', '메뉴판', '메뉴 확인', '제출 완료'];
+  $('#steps').innerHTML = names.map(x => `<li>${x}</li>`).join(''); $('#steps').classList.toggle('s3', TPL && !tm);
+  $('#npCard').classList.toggle('hidden', !(tm && tm.items.some(x => x.np))); $('#recapCard').classList.toggle('hidden', !tm); $('#toCard').classList.toggle('hidden', !tm); $('#togoCard').classList.toggle('hidden', !!tm); $('#toBox').classList.toggle('hidden', $('#toA').value !== '달라요'); $('#npBox').classList.toggle('hidden', $('#npA').value !== '달라요');
+  $('#askTitle').textContent = tm ? '매장 확인' : '메뉴 확인'; $('#askSub').textContent = tm ? '우리 매장에 맞게 골라 주세요.' : '메뉴는 프랜차이즈 공통 메뉴로 준비해 드려요. 우리 매장과 다른 점만 알려 주세요.';
+  $('#descHint').classList.toggle('hidden', TPL);
+  $('#doneMsg').textContent = TPL && tm ? '확인해 주신 내용대로 메뉴와 매장 사진을 등록해 드려요. 메뉴 검수는 다시 요청드리지 않아요.' : TPL ? '담당자가 확인한 뒤 매장 사진을 등록하고 메뉴를 준비해 드려요.' : '담당자가 확인한 뒤 패스오더에 메뉴와 매장 사진을 등록해 드려요.';
+  $('#togoMore').classList.toggle('hidden', $('#togo').value !== '있음');
+  $('#togoAmtBox').classList.toggle('hidden', $('#togoScope').value !== '전체 메뉴');
+  $('#togoRowsBox').classList.toggle('hidden', $('#togoScope').value !== '메뉴별');
+}
+function setTemplate(v) {
+  if (v === TPL) return;
+  TPL = v; applyTpl();
+  if (staffIdle || staffReview || step === 5) return;
+  const to = REMODE ? step : v && step >= 2 && step <= 4 ? 6 : !v && step === 6 ? 2 : step, y = window.scrollY;
+  show(to); if (to === step) window.scrollTo(0, y);
+}
+const usedRows = () => togoRows.map(r => ({ m: String(r.m || '').trim(), a: toPrice(r.a) })).filter(r => r.m || r.a);   // 빈 줄은 빼고
+const wonText = v => Number(v).toLocaleString('ko-KR') + '원';
+function togoText() {
+  if (tm) return (tm.toAmt ? `${wonText(tm.toAmt)} 할인 (${tm.items.filter(x => x.to).length}개 메뉴)` : '없음 (매장·포장 가격 같음)') + ($('#toA').value === '달라요' ? ' / 다른 점: ' + $('#toD').value.trim() : '');
+  if ($('#togo').value !== '있음') return '없음';
+  return $('#togoScope').value === '전체 메뉴' ? '전체 메뉴 ' + wonText(toPrice($('#togoAmt').value)) : usedRows().map(r => r.m + ' ' + wonText(r.a)).join(', ');
+}
+function renderRows() {
+  $('#togoRows').innerHTML = togoRows.map((r, i) => `<div class="trow"><input data-i="${i}" data-f="m" maxlength="60" value="${esc(r.m)}" placeholder="예: 커피" aria-label="할인 메뉴 ${i + 1}"><input data-i="${i}" data-f="a" inputmode="numeric" maxlength="9" value="${esc(r.a)}" placeholder="예: 500" aria-label="할인 금액 ${i + 1}"><button type="button" data-del="${i}" aria-label="${i + 1}번째 줄 지우기">✕</button></div>`).join('');
+  $('#togoAdd').classList.toggle('hidden', togoRows.length >= 20);
+}
+function rowsChanged() { if (step === 6) { renderProgress(); tplButton(); } save(); }
+$('#togoRows').addEventListener('input', e => { const r = togoRows[+e.target.dataset.i]; if (r) { r[e.target.dataset.f] = e.target.value; rowsChanged(); } });
+$('#togoRows').addEventListener('click', e => { const x = e.target.closest('[data-del]'); if (!x) return; togoRows.splice(+x.dataset.del, 1); if (!togoRows.length) togoRows.push({ m: '', a: '' }); renderRows(); rowsChanged(); });
+$('#togoAdd').onclick = () => { togoRows.push({ m: '', a: '' }); renderRows(); rowsChanged(); $('#togoRows .trow:last-child input').focus(); };
+renderRows();
+function togoIssue() {
+  if (tm) return !$('#toA').value ? '포장 할인을 확인해 주세요' : $('#toA').value === '달라요' && !$('#toD').value.trim() ? '포장 할인의 다른 점을 적어 주세요' : '';
+  const v = $('#togo').value;
+  if (!v) return '포장 할인 여부를 골라 주세요';
+  if (v === '없음') return '';
+  const how = $('#togoScope').value;
+  if (!how) return '할인 방식을 골라 주세요';
+  if (how === '전체 메뉴') return toPrice($('#togoAmt').value) > 0 ? '' : '할인 금액을 적어 주세요';
+  const rows = usedRows();
+  if (!rows.length) return '할인되는 메뉴를 적어 주세요';
+  if (rows.some(r => !r.m)) return '할인되는 메뉴 이름을 적어 주세요';
+  if (rows.some(r => !(r.a > 0))) return '메뉴별 할인 금액을 적어 주세요';
+  return '';
+}
+function askIssue() {
+  for (const x of asks) {
+    const v = askAns[x.q] || {};
+    if (v.a !== x.yes && v.a !== x.no) return (tm ? '매장' : '메뉴') + ' 확인 질문에 답해 주세요';
+    if (x.ph && v.a === x.yes && !String(v.d || '').trim()) return `${x.label}를 적어 주세요`;
+  }
+  return '';
+}
+const tplIssue = () => togoIssue() || askIssue() || (tm ? npIssue() || (tmAgreed !== recapText() ? '마지막 확인에 체크해 주세요' : '') : '');
+/* 템플릿 메뉴: 담당자가 고른 브랜드의 메뉴를 보여 주고, 다른 점만 고치게 함 */
+const tmPrice = i => tmEd[i] && tmEd[i].p != null ? toPrice(tmEd[i].p) : tm.items[i].p;
+const tmOff = i => !!(tmEd[i] && tmEd[i].off);
+const tmDiff = () => ({
+  off: tm.items.filter((x, i) => tmOff(i)).map(x => x.n),
+  price: tm.items.map((x, i) => ({ n: x.n, from: x.p, to: tmPrice(i), off: tmOff(i) })).filter(x => !x.off && x.to !== x.from),
+  add: tmAdds.map(r => ({ n: String(r.m || '').trim(), p: toPrice(r.a) })).filter(r => r.n || r.p)
+});
+function tmIssue() {
+  const d = tmDiff();
+  if (d.price.some(x => !(x.to > 0))) return '비어 있는 가격을 적어 주세요';
+  if (d.add.some(x => !x.n || !(x.p > 0))) return '추가한 메뉴의 이름과 가격을 적어 주세요';
+  return '';
+}
+function npIssue() {
+  if (!tm.items.some(x => x.np)) return '';
+  if (!$('#npA').value) return '적립 불가 메뉴를 확인해 주세요';
+  return $('#npA').value === '달라요' && !$('#npD').value.trim() ? '적립 불가 메뉴의 다른 점을 적어 주세요' : '';
+}
+/* 표시된 메뉴를 카테고리로 묶음: 전부면 「베이커리 전체 17개」, 일부면 이름 */
+const tmCats = () => { const m = new Map(); tm.items.forEach((x, i) => { if (!m.has(x.c)) m.set(x.c, []); m.get(x.c).push(i); }); return [...m]; };
+const tmGroup = k => tmCats().map(([c, ix]) => { const y = ix.filter(i => tm.items[i][k]); return !y.length ? '' : y.length === ix.length ? `${c} 전체 ${ix.length}개` : `${c} ${ix.length}개 중 ${y.length}개: ${y.map(i => tm.items[i].n).join(', ')}`; }).filter(Boolean);
+const tmSub = i => [tmPrice(i) !== tm.items[i].p ? '원래 ' + wonText(tm.items[i].p) : '', tm.toAmt && tm.items[i].to && tmPrice(i) > tm.toAmt ? '포장하면 ' + wonText(tmPrice(i) - tm.toAmt) : ''].filter(Boolean).join(' · ');
+const catNote = ix => { const o = ix.filter(tmOff).length, c = ix.filter(i => !tmOff(i) && tmPrice(i) !== tm.items[i].p).length; return `${ix.length}개${o ? ` · 안 팔아요 ${o}` : ''}${c ? ` · 가격 수정 ${c}` : ''}`; };
+function catHead(i) { const g = $('#tmList').querySelector(`.tm[data-i="${i}"]`).closest('.tg'), ix = tmCats()[+g.dataset.c][1], s = g.querySelector('summary small'); s.textContent = catNote(ix); s.className = / · /.test(s.textContent) ? 'w' : ''; g.querySelector('.catoff').textContent = ix.every(tmOff) ? '다시 모두 팔아요로 바꾸기' : '이 카테고리는 모두 안 팔아요'; }
+function tmFilter() {   // 찾는 동안만 펼치고, 지우면 원래대로 접음
+  const w = $('#tmFind').value.replace(/\s+/g, '').toLowerCase(); let hit = 0;
+  $('#tmList').querySelectorAll('.tg').forEach(g => {
+    let n = 0; g.querySelectorAll('.tm').forEach(el => { const ok = !w || tm.items[+el.dataset.i].n.replace(/\s+/g, '').toLowerCase().includes(w); el.classList.toggle('hidden', !ok); if (ok) n++; });
+    g.classList.toggle('hidden', !n); g.querySelector('.catoff').classList.toggle('hidden', !!w); if (w) g.open = !!n; else if (tmFilter.on) g.open = false; hit += n;
+  });
+  tmFilter.on = !!w; $('#tmNone').classList.toggle('hidden', !!hit);
+}
+$('#tmFind').addEventListener('input', tmFilter);
+function tmLines() {
+  const d = tmDiff(), np = tmGroup('np').join(' / ');
+  return [['안 파는 메뉴', d.off.join(', ') || '없음'], ['가격을 바꾼 메뉴', d.price.map(x => `${x.n} ${wonText(x.from)} → ${wonText(x.to)}`).join(', ') || '없음'], ['추가한 메뉴', d.add.map(x => `${x.n} ${wonText(x.p)}`).join(', ') || '없음'],
+    ['포장 할인', togoIssue() ? '아직 안 적었어요' : togoText()], ...(np ? [['적립 불가 메뉴', np + ($('#npA').value === '달라요' ? ' / 다른 점: ' + ($('#npD').value.trim() || '아직 안 적었어요') : '')]] : []), ...asks.map(x => [x.label, (askAns[x.q] || {}).a || '아직 안 골랐어요'])];
+}
+const recapText = () => tm ? JSON.stringify(tmLines()) : '';
+function renderRecap() {   // 확인 뒤에 내용이 바뀌면 체크가 풀림
+  if (!tm) return;
+  $('#recap').innerHTML = tmLines().map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+  $('#tmOk').checked = tmAgreed === recapText();
+}
+function renderTmSum() {
+  const d = tmDiff();
+  $('#tmSum').innerHTML = [`전체 ${tm.items.length}개`, `안 팔아요 ${d.off.length}`, `가격 수정 ${d.price.length}`].map((t, i) => `<span class="chip${i && !/ 0$/.test(t) ? ' w' : ''}">${t}</span>`).join('');
+}
+function renderTmAdds() { $('#tmAdds').innerHTML = tmAdds.map((r, i) => `<div class="trow"><input data-i="${i}" data-f="m" maxlength="60" value="${esc(r.m)}" placeholder="메뉴 이름" aria-label="추가 메뉴 ${i + 1}"><input data-i="${i}" data-f="a" inputmode="numeric" maxlength="9" value="${esc(r.a)}" placeholder="가격" aria-label="추가 메뉴 가격 ${i + 1}"><button type="button" data-del="${i}" aria-label="${i + 1}번째 줄 지우기">✕</button></div>`).join(''); }
+function renderTm() {
+  if (!tm) return;
+  const open = [...$('#tmList').querySelectorAll('.tg[open]')].map(g => g.dataset.n);
+  const row = (x, i) => `<div class="tm${tmOff(i) ? ' off' : ''}${tmPrice(i) !== x.p ? ' chg' : ''}" data-i="${i}"><div class="nm">${esc(x.n)}<small>${tmSub(i)}</small></div><input inputmode="numeric" maxlength="9" value="${esc(tmEd[i] && tmEd[i].p != null ? tmEd[i].p : Number(x.p).toLocaleString('ko-KR'))}" aria-label="${esc(x.n)} 가격"${tmOff(i) ? ' disabled' : ''}><button type="button" aria-pressed="${tmOff(i)}">안 팔아요</button></div>`;
+  $('#tmList').innerHTML = tmCats().map(([c, ix], k) => { const t = catNote(ix); return `<details class="tg" data-c="${k}" data-n="${esc(c)}"${open.includes(c) ? ' open' : ''}><summary>${esc(c)}<small${/ · /.test(t) ? ' class="w"' : ''}>${t}</small></summary><button type="button" class="catoff">${ix.every(tmOff) ? '다시 모두 팔아요로 바꾸기' : '이 카테고리는 모두 안 팔아요'}</button>${ix.map(i => row(tm.items[i], i)).join('')}</details>`; }).join('');
+  const li = k => tmGroup(k).map(t => `<li>${esc(t)}</li>`).join('');
+  $('#npList').innerHTML = li('np'); $('#toList').innerHTML = tm.toAmt ? li('to') : '';
+  $('#toInfo').textContent = tm.toAmt ? `포장하면 아래 메뉴를 ${wonText(tm.toAmt)} 할인해요.` : '포장 할인 없이 등록돼요. 매장 가격과 포장 가격이 같아요.';
+  tmFilter();
+  renderTmAdds(); renderTmSum();
+}
+function tmButton() { const next = $('#next'), t = tmIssue(); next.disabled = !!t; next.textContent = t || '다음: 할인·적립 확인'; }
+function tmChanged() { renderTmSum(); if (step === 7) tmButton(); save(); }
+$('#tmList').addEventListener('input', e => {
+  const el = e.target.closest('.tm'); if (!el) return; const i = +el.dataset.i;
+  tmEd[i] = { ...(tmEd[i] || {}), p: e.target.value }; const c = tmPrice(i) !== tm.items[i].p;
+  el.classList.toggle('chg', c); el.querySelector('small').textContent = tmSub(i); catHead(i); tmChanged();
+});
+$('#tmList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('catoff')) { const ix = tmCats()[+b.closest('.tg').dataset.c][1], off = !ix.every(tmOff); ix.forEach(i => { tmEd[i] = { ...(tmEd[i] || {}), off }; }); renderTm(); return tmChanged(); }
+  const el = b.closest('.tm'), i = +el.dataset.i;
+  tmEd[i] = { ...(tmEd[i] || {}), off: !tmOff(i) }; el.classList.toggle('off', tmOff(i)); b.setAttribute('aria-pressed', tmOff(i)); el.querySelector('input').disabled = tmOff(i); catHead(i); tmChanged();
+});
+$('#tmAdds').addEventListener('input', e => { const r = tmAdds[+e.target.dataset.i]; if (r) { r[e.target.dataset.f] = e.target.value; tmChanged(); } });
+$('#tmAdds').addEventListener('click', e => { const x = e.target.closest('[data-del]'); if (!x) return; tmAdds.splice(+x.dataset.del, 1); renderTmAdds(); tmChanged(); });
+$('#tmAddBtn').onclick = () => { tmAdds.push({ m: '', a: '' }); renderTmAdds(); tmChanged(); $('#tmAdds .trow:last-child input').focus(); };
+$('#tmOk').onchange = e => { tmAgreed = e.target.checked ? recapText() : ''; tplButton(); };
+function setMenus(m) {   // 브랜드나 메뉴가 바뀌면 고친 내용을 비움
+  m = m && Array.isArray(m.items) && m.items.length ? m : null;
+  if (JSON.stringify(m) === JSON.stringify(tm)) return;
+  tm = m; tmEd = {}; tmAdds = []; tmSeen = false; tmAgreed = ''; ['#npA', '#npD', '#toA', '#toD', '#tmFind', '#togo', '#togoScope', '#togoAmt'].forEach(x => { $(x).value = ''; });
+  renderTm(); applyTpl();
+  if (TPL && !staffIdle && !staffReview && (step === 6 || step === 7)) show(tm ? 7 : 6);
+}
+function setAsks(list) {
+  asks = Array.isArray(list) ? list : [];
+  $('#askCard').classList.toggle('hidden', !asks.length);
+  $('#askList').innerHTML = asks.map((x, i) => { const v = askAns[x.q] || {}; return `<label class="fld">${esc(x.q)}<select data-i="${i}" data-f="a"><option value="">선택해 주세요</option>${[x.yes, x.no].map(o => `<option${v.a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` +
+    (x.ph ? `<label class="fld${v.a === x.yes ? '' : ' hidden'}">${esc(x.label)}<input data-i="${i}" data-f="d" maxlength="300" value="${esc(v.d || '')}" placeholder="${esc(x.ph)}"></label>` : ''); }).join('');
+  if (step === 6) { renderProgress(); tplButton(); }
+}
+$('#askList').addEventListener('input', e => {
+  const x = asks[+e.target.dataset.i]; if (!x) return;
+  askAns[x.q] = { ...(askAns[x.q] || {}), [e.target.dataset.f]: e.target.value };
+  const box = $(`#askList input[data-i="${e.target.dataset.i}"]`); if (box) box.parentElement.classList.toggle('hidden', askAns[x.q].a !== x.yes);
+  renderProgress(); tplButton(); save();
+});
+function tplButton() { renderRecap(); const next = $('#next'), t = tplIssue(); next.disabled = !!t; next.textContent = t || '제출하기'; }
+['#togo', '#togoAmt', '#togoScope', '#npA', '#npD', '#toA', '#toD', '#tplMemo'].forEach(x => $(x).addEventListener('input', () => { applyTpl(); if (step === 6) { renderProgress(); tplButton(); } save(); }));
+async function submitTemplate() {
+  if (tplIssue()) return tplButton();
+  if (tm) { $('#togo').value = tm.toAmt ? '있음' : '없음'; $('#togoScope').value = tm.toAmt ? '전체 메뉴' : ''; $('#togoAmt').value = tm.toAmt || ''; }   // 할인되는 메뉴와 답은 menuCheck 로 보냄
+  const next = $('#next'); next.disabled = true; next.textContent = '보내는 중…';
+  const yes = $('#togo').value === '있음';
+  try {
+    const res = await api({ action: 'submit', template: true, togo: $('#togo').value, togoScope: yes ? $('#togoScope').value : '', togoAmt: yes && $('#togoScope').value === '전체 메뉴' ? toPrice($('#togoAmt').value) : '', togoRows: yes && $('#togoScope').value === '메뉴별' ? usedRows() : [], ...(tm ? { menuCheck: { ver: tm.ver, off: tm.items.map((x, i) => i).filter(tmOff), price: tm.items.map((x, i) => ({ i, p: tmPrice(i) })).filter(x => !tmOff(x.i) && x.p !== tm.items[x.i].p), add: tmDiff().add, noPoint: $('#npA').value, noPointMemo: $('#npD').value.trim(), togoSame: $('#toA').value, togoMemo: $('#toD').value.trim() } } : {}), checks: asks.map(x => ({ q: x.q, ...(askAns[x.q] || {}) })), memo: $('#tplMemo').value.trim(), intro: $('#intro').value.trim() });
+    if (!res.ok) throw new Error(res.error);
+    $('#doneSum').textContent = [...PHOTO_KINDS.filter(k => photos[k].length).map(k => `${KLAB[k]} ${photos[k].length}장`), '포장 할인 ' + togoText()].join(' · ');
+    if (STAFF) { show(6); $('#next').disabled = true; $('#next').textContent = '제출했어요'; stMsg('제출본을 저장했어요. 「점주 제출본 불러오기」를 눌러 검수해 주세요.'); }
+    else show(5);
+  } catch (e) { next.disabled = false; next.textContent = (e.message && e.message.length < 40 ? e.message : '전송 실패') + ', 다시 눌러주세요'; }
+}
+async function nextFromPhotos() {   // 매장 구분을 확인한 뒤 다음 화면으로 (구분을 못 받으면 지금까지의 일반 화면)
+  const next = $('#next'); next.disabled = true; next.textContent = '잠시만요…';
+  await Promise.race([infoReady, new Promise(r => setTimeout(r, 8000))]);
+  show(TPL ? (tm ? 7 : 6) : 2);
 }
 
 /* ── 화면 전환 ── */
 function show(n) {
   step = n;
-  ['s1', 's2', 's3', 's4', 's5'].forEach((id, i) => $('#' + id).classList.toggle('hidden', staffIdle || i + 1 !== n));
+  ['s1', 's2', 's3', 's4', 's5', 's6', 's7'].forEach((id, i) => $('#' + id).classList.toggle('hidden', staffIdle || i + 1 !== n));
   $('#title').classList.toggle('hidden', staffIdle);
   ['#steps', '#pct', '#check'].forEach(x => $(x).classList.toggle('hidden', staffIdle || staffReview));
   if (staffIdle) { $('.bar').classList.add('hidden'); return; }
   renderProgress();
-  $('#title').textContent = n === 1 ? '매장 사진 올리기' : n <= 3 ? '메뉴판 사진 올리기' : n === 4 ? '메뉴 확인하기' : '제출 완료';
+  $('#title').textContent = n === 1 ? '매장 사진 올리기' : n <= 3 ? '메뉴판 사진 올리기' : n === 4 ? (rvTpl ? '템플릿 매장 검수' : '메뉴 확인하기') : n === 6 ? (tm ? '할인·적립 확인하기' : '할인·전달사항 적기') : n === 7 ? '메뉴 확인하기' : '제출 완료';
   const next = $('#next'), back = $('#back');
-  back.classList.toggle('hidden', !(n === 2 || n === 4) || (n === 2 && REMODE && !RE_PHOTO.length));
+  back.classList.toggle('hidden', !(n === 2 || n === 4 || n === 6 || n === 7) || (n === 2 && REMODE && !RE_PHOTO.length));
   back.textContent = n === 4 ? '다시 읽기' : '이전';
   $('.bar').classList.toggle('hidden', n === 3 || n === 5);
   const busy = k => photos[k].some(p => p.state === 'up');
@@ -339,13 +624,15 @@ function show(n) {
     const ok = photos.exterior.some(p => p.state === 'ok') || photos.extra.some(p => p.state === 'ok') || STAFF;  // 외관이 없으면 로고(추가 자료)로 대신
     const up = PHOTO_KINDS.some(k => busy(k));
     next.disabled = !ok || up;
-    next.textContent = up ? '사진 올리는 중…' : ok ? '다음: 메뉴판 사진' : '외관 사진(없으면 로고)을 올려주세요';
+    next.textContent = up ? '사진 올리는 중…' : ok ? (TPL ? (tm ? '다음: 메뉴 확인' : '다음: 할인·전달사항') : '다음: 메뉴판 사진') : '외관 사진(없으면 로고)을 올려주세요';
   }
   if (n === 2) {
     const c = photos.menu.length;
     next.disabled = !c; next.textContent = c ? `사진 ${c}장으로 메뉴 읽기` : (menus.length ? '메뉴판 사진을 다시 올려주세요' : '메뉴판 사진을 올려주세요');
   }
   if (n === 4) { next.disabled = false; next.textContent = REMODE ? '다시 보내기' : '확인 완료, 제출하기'; }
+  if (n === 6) tplButton();
+  if (n === 7) tmButton();
   if (n === 4 && staffReview) $('.bar').classList.add('hidden');
   save(); window.scrollTo(0, 0);
 }
@@ -407,15 +694,18 @@ function renderThumbs() {
 }
 /* ── 진행 단계 · 자료 체크리스트 ── */
 function renderProgress() {
-  const st = step <= 1 ? 1 : step <= 3 ? 2 : step === 4 ? 3 : 4;
+  const st = TPL && tm ? ({ 1: 1, 7: 2, 6: 3, 5: 4 }[step] || 1) : TPL ? (step === 1 ? 1 : step === 5 ? 3 : 2) : step <= 1 ? 1 : step <= 3 ? 2 : step === 4 ? 3 : 4;
   document.querySelectorAll('#steps li').forEach((el, i) => { el.classList.toggle('on', i < st); el.classList.toggle('cur', i + 1 === st); el.setAttribute('aria-current', i + 1 === st ? 'step' : 'false'); });
   const okN = k => photos[k].filter(p => p.state === 'ok').length;
   const items = [
     ['외관', okN('exterior') || (okN('extra') ? '로고로 대신' : 0), true], ['매장 내부', okN('interior')], ['포스기', okN('pos'), 'imp'], ['키오스크', okN('kiosk'), 'imp'],
     ['추가 자료', okN('extra') + ($('#intro').value.trim() ? 1 : 0), false, true], ['메뉴판', okN('menu') || (menus.length ? 1 : 0), true]
   ];
+  if (TPL) items[5] = ['포장 할인', (tm || $('#togo').value) && !togoIssue() ? 1 : 0, true, true];
+  if (TPL && tm) { items.splice(5, 0, ['메뉴 확인', tmSeen && !tmIssue() ? 1 : 0, true, true]); if (tm.items.some(x => x.np)) items.push(['적립 불가 메뉴', npIssue() ? 0 : 1, true, true]); }
+  if (TPL && asks.length) items.push([tm ? '매장 확인' : '메뉴 확인', askIssue() ? 0 : 1, true, true]);
   if (step === 5) { $('#pct').textContent = '모든 단계를 마쳤어요.'; $('#check').innerHTML = ''; return; }
-  $('#pct').textContent = `${st}/4단계 · ${['매장 사진을 올리는 중', '메뉴판을 올리는 중', '메뉴를 확인하는 중'][st - 1]}`;
+  $('#pct').textContent = TPL && tm ? `${st}/4단계 · ${['매장 사진을 올리는 중', '메뉴를 확인하는 중', '할인·적립을 확인하는 중'][st - 1]}` : TPL ? `${st}/3단계 · ${['매장 사진을 올리는 중', '할인·전달사항을 적는 중'][st - 1]}` : `${st}/4단계 · ${['매장 사진을 올리는 중', '메뉴판을 올리는 중', '메뉴를 확인하는 중'][st - 1]}`;
   $('#check').innerHTML = items.map(([l, c, req, noCount]) => {
     const cls = c ? 'ok' : req === true ? 'need' : '';
     const tag = c ? (noCount ? '✓' : typeof c === 'string' ? `✓ ${c}` : `✓ ${c}장`) : req === true ? '필수' : req === 'imp' ? '중요' : '선택';
@@ -468,8 +758,9 @@ function issues(r, kind, dupNames) {
     if (dupNames.has(String(r.name).trim())) bad.push('같은 이름의 메뉴가 또 있어요');
     if (String(r.desc).length > 300) warn.push('설명은 300자까지예요');
   } else {
+    if (!String(r.category).trim()) bad.push('옵션 묶음 이름을 적어주세요');
     if (opts.some(x => x.category === r.category && x.required !== r.required)) bad.push('같은 묶음 안에서 필수/선택을 맞춰주세요');
-    if (menus.length && !lkGet(r.category).length) warn.push('위 「고르기」로 이 옵션을 붙일 메뉴를 골라 주세요');
+    if (menus.length && !lkOf(r).length) warn.push('「고르기」로 이 옵션을 붙일 메뉴를 골라 주세요');
   }
   if (String(r.check).trim()) warn.push(r.check);
   return { bad, warn };
@@ -481,43 +772,58 @@ function counts() {
   opts.forEach(o => { const p = issues(o, 'opt', d); if (p.bad.length) b++; else if (p.warn.length) w++; });
   return { b, w };
 }
-/* ── 옵션–메뉴 연결 (옵션 묶음 단위) ── */
-const lkOpen = new Set();
+/* ── 옵션–메뉴 연결: 옵션마다 따로 저장하고, 묶음에서 고르면 묶음 안 옵션에 한꺼번에 적용 ── */
+const lkOpen = new Set(), lkIds = new WeakMap(); let lkSeq = 0;
+const oKey = o => { if (!lkIds.has(o)) lkIds.set(o, 'o' + (++lkSeq)); return lkIds.get(o); }, gKey = cat => 'g' + cat;
+const inGroup = cat => opts.filter(o => o.category === cat);
 const lkNames = link => String(link || '').replace(/^연결:\s*/, '').split('|').map(x => x.trim()).filter(Boolean);
-function lkGet(cat) {  // 그 묶음에 연결된 메뉴 이름들 (정확히 같은 이름만, 옛날 설명글이면 카테고리·이름이 들어간 메뉴로 추정)
-  const raw = (opts.find(o => o.category === cat && o.link) || {}).link || '';
+function lkOf(o) {  // 그 옵션에 연결된 메뉴 이름들 (정확히 같은 이름만, 옛날 설명글이면 카테고리·이름이 들어간 메뉴로 추정)
+  const raw = o.link || ''; if (!raw) return [];
   const names = new Set(menus.map(m => String(m.name).trim()).filter(Boolean));
   const exact = lkNames(raw).filter(x => names.has(x));
-  if (exact.length || /\|/.test(raw) || !raw) return exact;
+  if (exact.length || /\|/.test(raw)) return exact;
   const t = raw.replace(/\s/g, '');
   return menus.filter(m => (m.category && t.includes(String(m.category).replace(/\s/g, ''))) || (m.name && t.includes(String(m.name).replace(/\s/g, '')))).map(m => String(m.name).trim());
 }
-function lkSet(cat, list) { const v = [...new Set(list)].join(' | '); opts.filter(o => o.category === cat).forEach(o => o.link = v); }
-function lkPanel(cat) {
-  const sel = new Set(lkGet(cat)), open = lkOpen.has(cat);
-  const shown = [...sel].slice(0, 6).join(', ') + (sel.size > 6 ? ` 외 ${sel.size - 6}개` : '');
+const lkGet = cat => [...new Set(inGroup(cat).flatMap(lkOf))];
+const lkSame = cat => new Set(inGroup(cat).map(o => lkOf(o).sort().join('|'))).size < 2;
+const lkTargets = key => key[0] === 'g' ? inGroup(key.slice(1)) : opts.filter(o => oKey(o) === key);
+function lkPanel(key, one) {
+  const list = lkTargets(key), sets = list.map(o => new Set(lkOf(o))), all = new Set(sets.flatMap(x => [...x])), open = lkOpen.has(key);
+  const mark = n => { const c = sets.filter(x => x.has(n)).length; return c === sets.length ? ' checked' : c ? ' data-some' : ''; };
+  const mixed = !one && !lkSame(key.slice(1)), shown = [...all].slice(0, 6).join(', ') + (all.size > 6 ? ` 외 ${all.size - 6}개` : '');
   let body = '';
   if (open) {
     const byCat = {}; menus.forEach(m => { const c = m.category || '카테고리 없음'; (byCat[c] = byCat[c] || []).push(String(m.name).trim()); });
-    body = '<div class="lkb">' + Object.keys(byCat).map(c => {
-      const list = byCat[c].filter(Boolean), all = list.length && list.every(n => sel.has(n));
-      return `<div class="lkc"><label><input type="checkbox" data-lkcat="${esc(c)}" data-lkg="${esc(cat)}"${all ? ' checked' : ''}>${esc(c)} 전체</label></div>` +
-        list.map(n => `<label><input type="checkbox" data-lkm="${esc(n)}" data-lkg="${esc(cat)}"${sel.has(n) ? ' checked' : ''}>${esc(n)}</label>`).join('');
+    body = `<div class="lkb" data-key="${esc(key)}">` + Object.keys(byCat).map(c => {
+      const ns = byCat[c].filter(Boolean), ms = ns.map(mark), full = ns.length && ms.every(x => x === ' checked');
+      return `<div class="lkc"><label><input type="checkbox" data-lkcat="${esc(c)}" data-lkg="${esc(key)}"${full ? ' checked' : ms.some(Boolean) ? ' data-some' : ''}>${esc(c)} 전체</label></div>` +
+        ns.map((n, i) => `<label><input type="checkbox" data-lkm="${esc(n)}" data-lkg="${esc(key)}"${ms[i]}>${esc(n)}</label>`).join('');
     }).join('') + '</div>';
   }
-  return `<div class="lk${sel.size ? '' : ' none'}"><div class="lkh">🔗 이 옵션을 붙일 메뉴 <b>${sel.size ? sel.size + '개' : '아직 없음'}</b><button type="button" data-lkopen="${esc(cat)}">${open ? '닫기' : '고르기'}</button></div>${sel.size && !open ? `<div class="lks">${esc(shown)}</div>` : ''}${body}</div>`;
+  const title = one ? '이 옵션만 붙일 메뉴' : list.length > 1 ? '묶음 전체를 붙일 메뉴' : '이 옵션을 붙일 메뉴';
+  const state = mixed ? '<b class="lkw">옵션마다 달라요</b>' : `<b>${all.size ? all.size + '개' : '아직 없음'}</b>`;
+  return `<div class="lk${one ? ' one' : ''}${all.size ? '' : ' none'}"><div class="lkh">🔗 ${title} ${state}<button type="button" data-lkopen="${esc(key)}">${open ? '닫기' : one ? '따로 고르기' : '고르기'}</button></div>${all.size && !open && !mixed && !one ? `<div class="lks">${esc(shown)}</div>` : ''}${mixed && open ? '<div class="lks">여기서 고르면 묶음 안 옵션에 모두 적용돼요. 줄(–) 표시는 일부 옵션에만 붙은 메뉴예요.</div>' : ''}${body}</div>`;
 }
+function optHead(cat) {
+  const y = (inGroup(cat)[0] || {}).required === 'Y';
+  return `<div class="og"><input data-og="${esc(cat)}" value="${esc(cat)}" maxlength="40" aria-label="옵션 묶음 이름" placeholder="묶음 이름 (예: 추가)"><span>${y ? '필수 선택' : '선택'} · ${inGroup(cat).length}개</span></div>` + lkPanel(gKey(cat));
+}
+function regroup() { const order = [...new Set(opts.map(o => o.category))]; opts = order.flatMap(inGroup); }   // 같은 묶음끼리 모음
 const opt = (list, v, lab = x => x) => list.map(o => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(lab(o))}</option>`).join('');
 function render() {
+  const at = {}, y = window.scrollY; $('#list').querySelectorAll('.lkb').forEach(x => { at[x.dataset.key] = x.scrollTop; });
+  if (tab === 'opt') regroup();
   const d = dupSet(), { b, w } = counts();
   $('#notes').classList.toggle('hidden', !notes); $('#notes').textContent = notes ? '📌 ' + notes : '';
   $('#sum').innerHTML = `<span class="chip">메뉴 ${menus.length}개</span><span class="chip">옵션 ${opts.length}개</span>${w ? `<span class="chip w">확인해 주세요 ${w}</span>` : ''}${b ? `<span class="chip b">고쳐야 해요 ${b}</span>` : ''}`;
   const rows = tab === 'menu' ? menus : opts;
   let html = '', lastCat = null;
+  const endGroup = () => lastCat === null ? '' : `<button type="button" class="ogadd" data-ogadd="${esc(lastCat)}">＋ ${lastCat ? `「${esc(lastCat)}」에` : '이 묶음에'} 옵션 추가</button>`;
   rows.forEach((r, i) => {
     const p = issues(r, tab, d); const cls = p.bad.length ? 'b' : p.warn.length ? 'w' : '';
-    if (filt === 'chk' && !cls) return;
-    if (r.category !== lastCat) { html += `<div class="cat">${esc(r.category || '카테고리 없음')}${tab === 'opt' ? (r.required === 'Y' ? ' · 필수 선택' : ' · 선택') : ''}</div>` + (tab === 'opt' ? lkPanel(r.category) : ''); lastCat = r.category; }
+    if (filt === 'chk' && !cls && !(tab === 'opt' && (lkOpen.has(gKey(r.category)) || lkOpen.has(oKey(r))))) return;   // 메뉴를 고르는 중에는 사라지지 않게
+    if (r.category !== lastCat) { html += tab === 'opt' ? endGroup() + optHead(r.category) : `<div class="cat">${esc(r.category || '카테고리 없음')}</div>`; lastCat = r.category; }
     const note = [...p.bad, ...p.warn].join(' · ');
     if (tab === 'menu') html += `<div class="item ${cls}" data-i="${i}">
       <div class="r"><input class="name" data-k="name" value="${esc(r.name)}" aria-label="메뉴명" placeholder="메뉴명"><input class="price" data-k="price" inputmode="numeric" value="${esc(r.price)}" aria-label="가격" placeholder="가격"></div>
@@ -526,10 +832,15 @@ function render() {
       ${note ? `<div class="note">${esc(note)}</div>` : ''}</div>`;
     else html += `<div class="item ${cls}" data-i="${i}">
       <div class="r"><input class="name" data-k="name" value="${esc(r.name)}" aria-label="옵션명" placeholder="옵션명"><input class="price" data-k="price" inputmode="numeric" value="${esc(r.price)}" aria-label="추가 가격" placeholder="추가 가격"></div>
-      <div class="r2" style="grid-template-columns:1fr 104px 32px"><input data-k="category" value="${esc(r.category)}" aria-label="옵션 묶음" placeholder="묶음 (예: 추가)"><select data-k="required" aria-label="필수 여부">${opt(['Y', 'N'], r.required, x => x === 'Y' ? '필수 선택' : '선택')}</select><button class="del" data-del aria-label="삭제">×</button></div>
+      <div class="r2" style="grid-template-columns:1fr 104px 32px"><select data-k="category" aria-label="옵션 묶음 옮기기">${opt([...new Set(opts.map(o => o.category))], r.category, x => '묶음: ' + (x || '이름 없음'))}</select><select data-k="required" aria-label="필수 여부">${opt(['Y', 'N'], r.required, x => x === 'Y' ? '필수 선택' : '선택')}</select><button class="del" data-del aria-label="삭제">×</button></div>
+      ${inGroup(r.category).length > 1 ? lkPanel(oKey(r), true) : ''}
       ${note ? `<div class="note">${esc(note)}</div>` : ''}</div>`;
   });
+  if (tab === 'opt') html += endGroup();
   $('#list').innerHTML = html || '<p class="mute" style="text-align:center;padding:20px">확인할 항목이 없어요 👍</p>';
+  $('#add').textContent = tab === 'opt' ? '＋ 새 옵션 묶음 추가' : '＋ 직접 추가';
+  $('#list').querySelectorAll('[data-some]').forEach(x => { x.indeterminate = true; });
+  $('#list').querySelectorAll('.lkb').forEach(x => { x.scrollTop = at[x.dataset.key] || 0; }); if (window.scrollY !== y) window.scrollTo(0, y);
   save();
 }
 let dirty = false; // 운영팀이 고치고 아직 저장 안 함
@@ -540,23 +851,41 @@ $('#list').addEventListener('change', e => {
   let v = el.value.trim(); if (k === 'price') { const n = toPrice(v); v = Number.isFinite(n) ? n : v; }
   if (k === 'required') opts.filter(o => o.category === r.category).forEach(o => o.required = v);
   if (tab === 'menu' && k === 'name') { const old = String(r.name).trim(); if (old && v) opts.forEach(o => { const n = lkNames(o.link); if (n.includes(old)) o.link = n.map(x => x === old ? v : x).join(' | '); }); }  // 메뉴 이름을 바꾸면 옵션 연결도 따라감
+  if (tab === 'opt' && k === 'category') { const to = inGroup(v).find(o => o !== r); if (to) { r.required = to.required; if (!r.link && lkSame(v)) r.link = lkOf(to).join(' | '); } }
   r[k] = v; if (k !== 'desc') r.check = ''; edited(); render();
+});
+$('#list').addEventListener('change', e => {   // 묶음 이름 바꾸기
+  const el = e.target.closest('[data-og]'); if (!el) return;
+  const from = el.dataset.og, to = el.value.trim(); if (!to || to === from) return render();
+  const into = inGroup(to)[0]; if (into && !confirm(`「${to}」 묶음이 이미 있어요. 하나로 합칠까요?`)) return render();
+  inGroup(from).forEach(o => { o.category = to; if (into) o.required = into.required; });
+  if (lkOpen.delete(gKey(from))) lkOpen.add(gKey(to)); edited(); render();
+});
+function focusOpt(o, sel) { const i = opts.indexOf(o), el = $(`#list .item[data-i="${i}"]`); const t = sel === 'og' ? [...$('#list').querySelectorAll('[data-og]')].find(x => x.dataset.og === o.category) : el && el.querySelector('.name'); if (t) { t.focus(); t.scrollIntoView({ block: 'center' }); } }
+$('#list').addEventListener('click', e => {   // 이 묶음에 옵션 추가: 필수 여부와 붙일 메뉴는 묶음을 따라감
+  const b = e.target.closest('[data-ogadd]'); if (!b) return;
+  const c = b.dataset.ogadd, g = inGroup(c), o = { category: c, name: '', price: 0, required: (g[0] || {}).required || 'N', link: g.length && lkSame(c) ? lkOf(g[0]).join(' | ') : '', check: '' };
+  opts.push(o); edited(); render(); focusOpt(o);
 });
 $('#list').addEventListener('click', e => {
   const b = e.target.closest('[data-lkopen]'); if (!b) return;
-  const c = b.dataset.lkopen; if (lkOpen.has(c)) lkOpen.delete(c); else { lkSet(c, lkGet(c)); lkOpen.add(c); } render();
+  const c = b.dataset.lkopen; if (!lkOpen.delete(c)) lkOpen.add(c); render();
 });
 $('#list').addEventListener('change', e => {
   const el = e.target.closest('[data-lkm],[data-lkcat]'); if (!el) return;
-  const g = el.dataset.lkg, sel = new Set(lkGet(g));
-  const list = el.dataset.lkm ? [el.dataset.lkm] : menus.filter(m => (m.category || '카테고리 없음') === el.dataset.lkcat).map(m => String(m.name).trim());
-  list.forEach(n => el.checked ? sel.add(n) : sel.delete(n));
-  lkSet(g, [...sel]); edited(); render();
+  const g = el.dataset.lkg, on = el.checked, attr = el.dataset.lkm != null ? 'lkm' : 'lkcat', val = el.dataset[attr];
+  const list = attr === 'lkm' ? [val] : menus.filter(m => (m.category || '카테고리 없음') === val).map(m => String(m.name).trim()).filter(Boolean);
+  lkTargets(g).forEach(o => { const s = new Set(lkOf(o)); list.forEach(n => on ? s.add(n) : s.delete(n)); o.link = [...s].join(' | '); });   // 다른 메뉴의 연결은 그대로 둠
+  edited(); render();
+  const again = [...$('#list').querySelectorAll(`[data-${attr}]`)].find(x => x.dataset.lkg === g && x.dataset[attr] === val); if (again) again.focus({ preventScroll: true });
 });
 $('#list').addEventListener('click', e => { if (!e.target.closest('[data-del]')) return; (tab === 'menu' ? menus : opts).splice(+e.target.closest('.item').dataset.i, 1); edited(); render(); });
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); render(); });
 document.querySelectorAll('.filter button').forEach(b => b.onclick = () => { filt = b.dataset.f; document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x === b)); render(); });
-$('#add').onclick = () => { if (tab === 'menu') menus.push({ category: menus.at(-1)?.category || '', name: '', temp: 'HOT/ICE', size: '-', price: '', status: '판매중', desc: '', check: '' }); else opts.push({ category: opts.at(-1)?.category || '', name: '', price: 0, required: 'N', link: '', check: '' }); filt = 'all'; render(); edited(); setTimeout(() => { const all = $('#list').querySelectorAll('.item'); all[all.length - 1]?.querySelector('input')?.focus(); }, 0); };
+$('#add').onclick = () => { if (tab === 'menu') menus.push({ category: menus.at(-1)?.category || '', name: '', temp: 'HOT/ICE', size: '-', price: '', status: '판매중', desc: '', check: '' }); else {   // 새 옵션 묶음: 이름부터 적게 함
+  let o = inGroup('')[0]; if (!o) { o = { category: '', name: '', price: 0, required: 'N', link: '', check: '' }; opts.push(o); }
+  if (filt !== 'all') $('.filter button').click(); edited(); render(); return focusOpt(o, 'og');
+} filt = 'all'; render(); edited(); setTimeout(() => { const all = $('#list').querySelectorAll('.item'); all[all.length - 1]?.querySelector('input')?.focus(); }, 0); };
 $('#memo').addEventListener('input', () => save());
 $('#intro').addEventListener('input', () => { save(); if (REMODE && step === 1) show(1); });
 
@@ -583,24 +912,30 @@ async function resubmitPhotos() {
     show(5);
   } catch (e) { next.disabled = false; next.textContent = (e.message && e.message.length < 40 ? e.message : '전송 실패') + ', 다시 눌러주세요'; }
 }
-$('#next').onclick = () => step === 1 ? (REMODE && !RE.includes('menu') ? resubmitPhotos() : show(2)) : step === 2 ? read() : step === 4 ? submit() : null;
-$('#back').onclick = () => show(step === 4 ? 2 : 1);
+$('#next').onclick = () => step === 1 ? (REMODE && !RE.includes('menu') ? resubmitPhotos() : REMODE ? show(2) : nextFromPhotos()) : step === 2 ? read() : step === 4 ? submit() : step === 7 ? goCheck() : step === 6 ? submitTemplate() : null;
+function goCheck() { if (tmIssue()) return tmButton(); tmSeen = true; show(6); }
+$('#back').onclick = () => show(step === 4 ? 2 : step === 6 && tm ? 7 : 1);
 
 /* ── 운영팀 ── */
 const stMsg = t => $('#stMsg').textContent = t;
 $('#stLoad').onclick = async () => {
-  if (!staffKey()) return stMsg('운영팀 암호를 넣어주세요.');
+  if (!staffKey() && !PREVIEW) return stMsg('운영팀 암호를 넣어주세요.');
   stMsg('불러오는 중…');
   try {
-    const r = await (await fetch(`${API}?action=get&s=${encodeURIComponent(S)}&staffKey=${encodeURIComponent(staffKey())}`)).json();
+    const r = PREVIEW ? demoStaff() : await (await fetch(`${API}?action=get&s=${encodeURIComponent(S)}&staffKey=${encodeURIComponent(staffKey())}`)).json();
     if (!r.ok) { if (/암호/.test(r.error || '')) { try { localStorage.removeItem('passorder_staff_key'); } catch (e) {} } return stMsg(r.error); }
-    try { localStorage.setItem('passorder_staff_key', staffKey()); localStorage.setItem('passorder_staff_who', $('#staffWho').value.trim()); } catch (e) {} // 맞는 암호만 이 기기에 기억
+    if (!PREVIEW) try { localStorage.setItem('passorder_staff_key', staffKey()); localStorage.setItem('passorder_staff_who', $('#staffWho').value.trim()); } catch (e) {} // 맞는 암호만 이 기기에 기억
     if (r.staffName) { $('#staffWho').value = r.staffName; $('#staffWho').readOnly = true; try { localStorage.setItem('passorder_staff_who', r.staffName); } catch (e) {} }  // 사람별 암호: 이름 자동
-    if (!r.menus.length && !r.options.length) return stMsg('아직 점주가 제출한 내용이 없어요.');
-    staffIdle = false; staffReview = true; dirty = false; load(r); staffIntro = r.intro || ''; review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.staffName ? r.staffName + '님, ' : ''}${r.submittedAt} 제출본을 불러왔어요. 확인 후 엑셀을 받으세요.`);
+    if (!r.template && !r.menus.length && !r.options.length) return stMsg('아직 점주가 제출한 내용이 없어요.');
+    staffIdle = false; staffReview = true; dirty = false; setReviewMode(r); load(r); staffIntro = r.intro || ''; review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.staffName ? r.staffName + '님, ' : ''}${r.submittedAt} 제출본을 불러왔어요. ${rvTpl ? '템플릿 매장이라 메뉴는 자동 등록하지 않아요. 사진과 할인·전달사항을 확인해 주세요.' : '확인 후 엑셀을 받으세요.'}`);
   } catch (e) { stMsg('불러오지 못했어요.'); }
 };
 let review = {}, decisions = {}, reasons = {}, lastPhotos = null, staffIntro = '';
+let tplInfo = { togo: '', memo: '', checks: '' };
+function setReviewMode(r) {   // 템플릿 매장 제출본이면 메뉴 칸과 메뉴용 버튼을 숨김
+  rvTpl = !!(r && r.template); tplInfo = { togo: (r && r.togo) || '', memo: (r && r.memo) || '', checks: (r && r.checks) || '' };
+  ['#menuPart', '#stSave', '#stXlsx'].forEach(x => $(x).classList.toggle('hidden', rvTpl));
+}
 function rvButtons(k) {
   const cur = decisions[k] || review[k] || '';
   const st = review[k] ? `<span class="rvst">현재: ${esc(review[k] === '반려' ? '보완 요청' : review[k])}</span>` : '';
@@ -621,7 +956,8 @@ function renderStaffPhotos(ph) {
   };
   const changed = Object.keys(decisions).filter(k => decisions[k] !== review[k]).length;
   box.innerHTML = '<h2>제출된 사진 · 검수</h2><p class="mute">사진을 누르면 원본이 크게 열려요. 종류마다 승인/보완 요청을 고르고 「검수 결과 보내기」를 누르세요. 보완 요청한 항목은 사장님께 그 칸만 다시 올려 달라고 채널톡이 가요. 외관·내부(외관이 없으면 로고)는 승인하면 백오피스 「매장 이미지」에 저장돼요.</p>' +
-    ['exterior', 'interior', 'menu', 'pos', 'kiosk', 'extra'].map(sec).join('') + (staffIntro ? `<div style="margin-top:12px"><h3>매장 소개</h3><p style="white-space:pre-wrap;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">${esc(staffIntro)}</p></div>` : '') +
+    (rvTpl ? `<div style="margin-top:12px;background:var(--accs);border-radius:12px;padding:12px"><h3>템플릿 매장 · 할인·전달사항</h3><p style="font-size:14px"><b>포장 할인:</b> ${esc(tplInfo.togo || '-')}</p>${tplInfo.checks.split('\n').filter(Boolean).map(t => `<p style="font-size:14px">${esc(t)}</p>`).join('')}<p style="font-size:14px;white-space:pre-wrap"><b>기타 전달사항:</b> ${esc(tplInfo.memo || '없음')}</p><p class="mute">할인과 안 파는 메뉴는 백오피스에서 직접 반영해 주세요.</p></div>` : '') +
+    ['exterior', 'interior', 'menu', 'pos', 'kiosk', 'extra'].filter(k => !(rvTpl && k === 'menu')).map(sec).join('') + (staffIntro ? `<div style="margin-top:12px"><h3>매장 소개</h3><p style="white-space:pre-wrap;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">${esc(staffIntro)}</p></div>` : '') +
     `<button class="btn main" id="rvSend" style="width:100%;margin-top:14px" ${changed ? '' : 'disabled'}>${changed ? `검수 결과 보내기 (${changed}개)` : '바뀐 검수 결과 없음'}</button>`;
   box.classList.remove('hidden');
 }
@@ -639,7 +975,7 @@ document.addEventListener('click', async e => {
   review = r.review || review; decisions = {}; reasons = {}; renderStaffPhotos(lastPhotos);
   stMsg('검수 결과를 보냈어요.' + (r.sent ? ' 채널톡: ' + r.sent : ''));
 });
-$('#stSelf').onclick = () => { staffIdle = false; staffReview = false; $('#staffPhotos').classList.add('hidden'); show(1); stMsg('사진을 올려 직접 진행해요. 제출하면 「등록 대기」로 기록돼요.'); };
+$('#stSelf').onclick = () => { staffIdle = false; staffReview = false; setReviewMode(null); $('#staffPhotos').classList.add('hidden'); show(1); stMsg('사진을 올려 직접 진행해요. 제출하면 「등록 대기」로 기록돼요.'); };
 async function saveMenus() {
   if (!staffKey()) { stMsg('운영팀 암호를 넣어주세요.'); return false; }
   if (counts().b) { stMsg('빨간 칸을 먼저 고쳐주세요.'); return false; }
@@ -667,9 +1003,10 @@ $('#stXlsx').onclick = async () => {
   stMsg('엑셀을 받았어요. 같은 메뉴명이 이미 있으면 덮어쓰기될 수 있으니 기존 메뉴가 있는 매장은 확인 후 올려주세요.' + (links.length ? ' 옵션 연결: ' + links.join(' / ') : ''));
 };
 $('#stDone').onclick = async () => {
-  if (!staffKey()) return stMsg('운영팀 암호를 넣어주세요.');
+  if (!staffKey() && !PREVIEW) return stMsg('운영팀 암호를 넣어주세요.');
   const left = Object.keys(review).filter(k => review[k] && review[k] !== '승인').map(k => `${KLAB[k]}(${review[k]})`);
   if (left.length && !confirm(`아직 승인되지 않은 항목이 있어요: ${left.join(', ')}\n그래도 등록 완료로 처리할까요?`)) return;
+  if (rvTpl && !confirm('템플릿 적용과 적립 설정까지 모두 끝났나요?\n확인을 누르면 파지팀 시트에 「메뉴등록완료」 날짜가 적혀요.')) return;
   const btn = $('#stDone'); btn.disabled = true; stMsg('처리하는 중…');
   const r = await api({ action: 'done', who: $('#staffWho').value.trim() }).catch(() => ({ ok: false, error: '처리하지 못했어요.' }));
   btn.disabled = false;
@@ -689,14 +1026,41 @@ const DEMO = { notes: '2번 사진 아래쪽이 잘려 있어요. 이어지는 �
   { category: '토스트 조각', name: '4조각', price: 0, required: 'Y', link: '사과쏙 햄치 토스트' }, { category: '토스트 조각', name: '8조각', price: 2500, required: 'Y', link: '사과쏙 햄치 토스트' },
   { category: '추가', name: '샷 추가', price: 500, required: 'N', link: '커피 전체' }] };
 
+const DEMO_MENUS = window.PREVIEW_MENUS || [];   // preview_menus.js (미리보기에서만 읽음)
+if (DEMO_MENUS.length) { $('#pickBrand').insertAdjacentHTML('afterbegin', DEMO_MENUS.map(m => `<option value="${esc(m.brand)}">${esc(m.brand)} - ${esc(m.note)}</option>`).join('')); $('#pickBrand').selectedIndex = 0; }
+function demoMenus() {
+  const m = q.get('menus') === '1' && DEMO_MENUS.find(x => x.brand === $('#pickBrand').value); if (!m) return null;
+  return { ver: m.brand, toAmt: m.toAmt, items: m.items.map(x => ({ c: x[0], n: x[1], p: x[2], np: !x[3], to: !!x[4] })) };
+}
+if (PREVIEW && q.get('tpl') === '1' && q.get('menus') === '1' && !STAFF) {
+  $('#pickBar').classList.remove('hidden');
+  try { const b = localStorage.getItem(KEY + '_tplname'); if (b != null && [...$('#pickBrand').options].some(o => o.value === b)) $('#pickBrand').value = b; } catch (e) {}
+  $('#pickBrand').onchange = () => { try { localStorage.setItem(KEY + '_tplname', $('#pickBrand').value); } catch (e) {} setMenus(demoMenus()); setAsks(demoAsks()); if (step === 1) show(tm ? 7 : 6); };
+}
+function demoAsks() {   // 미리보기용 질문 (컴포즈커피는 &ice=1)
+  if (q.get('menus') === '1' && $('#pickBrand').value) return [{ q: '아이스크림을 판매하시나요?', label: '아이스크림 판매', yes: '네', no: '아니요', ph: '' }];
+  return [
+    { q: '우리 매장에서 안 파는 메뉴가 있나요?', label: '안 파는 메뉴', yes: '있어요', no: '없어요', ph: '예: 빙수 전체, 딸기 스무디' },
+    { q: '프랜차이즈 공통 가격과 다른 메뉴가 있나요?', label: '가격이 다른 메뉴', yes: '있어요', no: '없어요', ph: '예: 아메리카노 2,000원, 카페라떼 3,500원' }
+  ].concat(q.get('ice') === '1' ? [{ q: '아이스크림을 판매하시나요?', label: '아이스크림을 판매하시나요?', yes: '네', no: '아니요', ph: '' }] : []);
+}
+function demoStaff() {   // 미리보기용 제출본 (?preview=1&staff=1, 템플릿은 &tpl=1)
+  const pic = (t, c) => ({ name: t, url: '#', thumb: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="${c}"/><text x="100" y="108" font-size="24" text-anchor="middle" fill="#fff">${t}</text></svg>`) });
+  const tpl = q.get('tpl') === '1';
+  return { ok: true, submittedAt: '2026-12-29 10:00:00', template: tpl, togo: tpl && q.get('menus') === '1' ? '없음 (매장·포장 가격 같음) / 다른 점: 포장하면 1,000원 할인해요' : tpl ? '커피 500원, 디저트 1,000원' : '', checks: tpl && q.get('menus') === '1' ? '선택한 템플릿: 컴포즈커피\n⚠️ 포장 할인이 다르다고 하셨어요. 템플릿을 다시 확인해 주세요\n안 파는 메뉴: 쫀득카노\n가격을 바꾼 메뉴: 카페라떼 2,900원 → 3,200원\n추가한 메뉴: 흑임자라떼 4,500원\n적립 불가 메뉴: 같아요\n아이스크림 판매: 네' : tpl ? '안 파는 메뉴: 빙수 전체\n가격이 다른 메뉴: 아메리카노 2,000원' + (q.get('ice') === '1' ? '\n아이스크림 판매: 아니요' : '') : '', memo: tpl ? '1월 5일부터 영업해요' : '',
+    intro: '매일 아침 원두를 볶는 동네 카페예요.', menus: tpl ? [] : DEMO.menus, options: tpl ? [] : DEMO.options,
+    photos: { exterior: [pic('외관', '#5b7c99')], interior: [pic('내부 1', '#8a6f56'), pic('내부 2', '#a08567')], menu: tpl ? [] : [pic('메뉴판', '#444')], pos: [pic('포스기', '#4a5a4a')], kiosk: [], extra: [] },
+    review: { exterior: '대기', interior: '대기', menu: tpl ? '' : '대기', pos: '대기', kiosk: '', extra: '대기' } };
+}
 if (REMODE) {
   PHOTO_KINDS.forEach(k => $('#card-' + k).classList.toggle('hidden', !RE.includes(k)));
   $('#reNote').textContent = '📌 ' + RE.map(k => KLAB[k]).join(', ') + ' 사진만 다시 올려주시면 돼요. 나머지는 그대로 접수됐어요.';
   $('#reNote').classList.remove('hidden');
 }
 if (!STAFF) log('링크 열람');
+const infoReady = api({ action: 'info' }).then(r => { if (r && r.ok && r.kind) { setMenus(r.menus); setAsks(r.asks); setTemplate(r.kind === '템플릿'); } }).catch(() => {});  // 매장 구분 (못 받으면 일반 화면)
 if (!restore()) show(REMODE && !RE_PHOTO.length ? 2 : 1);
-if (STAFF && $('#staffKey').value) $('#stLoad').click(); // 암호를 기억해 둔 기기는 바로 불러오기
+if (STAFF && (PREVIEW || $('#staffKey').value)) $('#stLoad').click(); // 암호를 기억해 둔 기기는 바로 불러오기
 })();
 </script>
 </body>
