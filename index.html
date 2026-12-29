@@ -934,7 +934,7 @@ $('#stLoad').onclick = async () => {
     if (!PREVIEW) try { localStorage.setItem('passorder_staff_key', staffKey()); localStorage.setItem('passorder_staff_who', $('#staffWho').value.trim()); } catch (e) {} // 맞는 암호만 이 기기에 기억
     if (r.staffName) { $('#staffWho').value = r.staffName; $('#staffWho').readOnly = true; try { localStorage.setItem('passorder_staff_who', r.staffName); } catch (e) {} }  // 사람별 암호: 이름 자동
     if (!r.template && !r.menus.length && !r.options.length) return stMsg('아직 점주가 제출한 내용이 없어요.');
-    staffIdle = false; staffReview = true; dirty = false; setReviewMode(r); load(r); staffIntro = r.intro || ''; review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.staffName ? r.staffName + '님, ' : ''}${r.submittedAt} 제출본을 불러왔어요. ${rvTpl ? '템플릿 매장이라 메뉴는 자동 등록하지 않아요. 사진과 할인·전달사항을 확인해 주세요.' : '확인 후 엑셀을 받으세요.'}`);
+    staffIdle = false; staffReview = true; dirty = false; setReviewMode(r); load(r); staffIntro = r.intro || ''; review = r.review || {}; decisions = {}; renderStaffPhotos(r.photos); render(); show(4); stMsg(`${r.staffName ? r.staffName + '님, ' : ''}${r.submittedAt} 제출본을 불러왔어요. ${rvTpl ? (review.menu ? '사진과 할인·전달사항을 확인하고 「메뉴 적용」까지 승인해 주세요.' : '템플릿 매장이라 메뉴는 자동 등록하지 않아요. 사진과 할인·전달사항을 확인해 주세요.') : '확인 후 엑셀을 받으세요.'}`);
   } catch (e) { stMsg('불러오지 못했어요.'); }
 };
 let review = {}, decisions = {}, reasons = {}, lastPhotos = null, staffIntro = '';
@@ -952,6 +952,7 @@ function renderStaffPhotos(ph) {
   const box = $('#staffPhotos'); lastPhotos = ph;
   if (!ph) { box.classList.add('hidden'); return; }
   const sec = k => {
+    if (rvTpl && k === 'menu') return `<div style="margin-top:12px"><h3>메뉴 적용 <span class="rv"><button class="ok ${(decisions.menu || review.menu) === '승인' ? 'on' : ''}" data-rv="menu" data-d="승인">승인</button></span><span class="rvst">현재: ${esc(review.menu)}</span></h3><p class="mute" style="margin:4px 0 0">승인하면 위의 안 파는 메뉴·가격·추가 메뉴가 백오피스에 자동으로 반영돼요. 프랜차이즈가 아직 연결되지 않았으면 연결된 뒤에 반영돼요.</p></div>`;
     const list = ph[k] || [];
     if (!list.length && !review[k]) return `<div style="margin-top:10px"><h3>${KLAB[k]} <span class="mute">없음</span></h3></div>`;
     const why = (decisions[k] === '반려') ? `<input class="rvwhy" data-why="${k}" value="${esc(reasons[k] || '')}" placeholder="사장님께 보낼 사유 (선택, 예: 사진이 흐려요)" style="width:100%;min-height:38px;margin-top:6px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font:inherit;font-size:15px">` : '';
@@ -963,8 +964,8 @@ function renderStaffPhotos(ph) {
   };
   const changed = Object.keys(decisions).filter(k => decisions[k] !== review[k]).length;
   box.innerHTML = '<h2>제출된 사진 · 검수</h2><p class="mute">사진을 누르면 원본이 크게 열려요. 종류마다 승인/보완 요청을 고르고 「검수 결과 보내기」를 누르세요. 보완 요청한 항목은 사장님께 그 칸만 다시 올려 달라고 채널톡이 가요. 외관·내부(외관이 없으면 로고)는 승인하면 백오피스 「매장 이미지」에 저장돼요.</p>' +
-    (rvTpl ? `<div style="margin-top:12px;background:var(--accs);border-radius:12px;padding:12px"><h3>템플릿 매장 · 할인·전달사항</h3><p style="font-size:14px"><b>포장 할인:</b> ${esc(tplInfo.togo || '-')}</p>${tplInfo.checks.split('\n').filter(Boolean).map(t => `<p style="font-size:14px">${esc(t)}</p>`).join('')}<p style="font-size:14px;white-space:pre-wrap"><b>기타 전달사항:</b> ${esc(tplInfo.memo || '없음')}</p><p class="mute">포장 할인 금액과 안 파는 메뉴는 백오피스에서 따로 설정해 주세요.</p></div>` : '') +
-    ['exterior', 'interior', 'menu', 'pos', 'kiosk', 'extra'].filter(k => !(rvTpl && k === 'menu')).map(sec).join('') + (staffIntro ? `<div style="margin-top:12px"><h3>매장 소개</h3><p style="white-space:pre-wrap;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">${esc(staffIntro)}</p></div>` : '') +
+    (rvTpl ? `<div style="margin-top:12px;background:var(--accs);border-radius:12px;padding:12px"><h3>템플릿 매장 · 할인·전달사항</h3><p style="font-size:14px"><b>포장 할인:</b> ${esc(tplInfo.togo || '-')}</p>${tplInfo.checks.split('\n').filter(Boolean).map(t => `<p style="font-size:14px">${esc(t)}</p>`).join('')}<p style="font-size:14px;white-space:pre-wrap"><b>기타 전달사항:</b> ${esc(tplInfo.memo || '없음')}</p><p class="mute">${review.menu ? '포장 할인 금액은 백오피스에서 따로 설정해 주세요.' : '포장 할인 금액과 안 파는 메뉴는 백오피스에서 따로 설정해 주세요.'}</p></div>` : '') +
+    ['exterior', 'interior', 'menu', 'pos', 'kiosk', 'extra'].filter(k => !(rvTpl && k === 'menu' && !review.menu)).map(sec).join('') + (staffIntro ? `<div style="margin-top:12px"><h3>매장 소개</h3><p style="white-space:pre-wrap;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">${esc(staffIntro)}</p></div>` : '') +
     `<button class="btn main" id="rvSend" style="width:100%;margin-top:14px" ${changed ? '' : 'disabled'}>${changed ? `검수 결과 보내기 (${changed}개)` : '바뀐 검수 결과 없음'}</button>`;
   box.classList.remove('hidden');
 }
