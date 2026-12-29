@@ -288,13 +288,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
   <!-- 템플릿 매장: 할인·전달사항 (메뉴판·메뉴 확인 대신) -->
   <section id="s6" class="hidden">
-    <div class="card hidden" id="toCard">
-      <h2>포장 할인<span class="need">필수</span></h2>
-      <p id="toInfo" style="margin-top:8px;font-weight:700"></p>
-      <ul class="glist" id="toList"></ul>
-      <label class="fld">우리 매장과 같나요?<select id="toA"><option value="">선택해 주세요</option><option>같아요</option><option>달라요</option></select></label>
-      <label class="fld hidden" id="toBox">어떤 점이 다른가요?<input id="toD" maxlength="300" placeholder="예: 포장 할인은 500원이에요"></label>
-    </div>
     <div class="card" id="togoCard">
       <h2>포장 할인<span class="need">필수</span></h2>
       <p class="mute">손님이 포장(테이크아웃)하면 매장 가격보다 할인해 주시나요?</p>
@@ -302,7 +295,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <select id="togo"><option value="">선택해 주세요</option><option value="없음">없음</option><option value="있음">있음</option></select>
       </label>
       <div id="togoMore" class="hidden">
-        <label class="fld">할인 방식
+        <label class="fld" id="togoScopeBox">할인 방식
           <select id="togoScope"><option value="">선택해 주세요</option><option value="전체 메뉴">전체 메뉴 같은 금액</option><option value="메뉴별">일부 메뉴만 / 메뉴마다 금액이 달라요</option></select>
         </label>
         <label class="fld hidden" id="togoAmtBox">할인 금액 (원)<input id="togoAmt" inputmode="numeric" maxlength="9" placeholder="예: 500"></label>
@@ -310,6 +303,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <p class="mute" style="margin-top:12px">할인되는 메뉴와 할인 금액을 한 줄씩 적어 주세요. 적지 않은 메뉴는 할인하지 않아요.</p>
           <div id="togoRows"></div>
           <button type="button" class="addrow" id="togoAdd">+ 메뉴 추가</button>
+        </div>
+        <div class="hidden" id="toPart">
+          <p class="mute" style="margin-top:12px">포장하면 아래 메뉴가 할인돼요.</p>
+          <ul class="glist" id="toList"></ul>
+          <label class="fld">할인되는 메뉴가 우리 매장과 같나요?<select id="toA"><option value="">선택해 주세요</option><option>같아요</option><option>달라요</option></select></label>
+          <label class="fld hidden" id="toBox">어떤 메뉴가 다른가요?<input id="toD" maxlength="300" placeholder="예: 스무디는 할인하지 않아요"></label>
         </div>
       </div>
     </div>
@@ -429,13 +428,14 @@ function restore() {
 function applyTpl() {   // 단계 이름과 안내 글만 바꿈
   const names = TPL && tm ? ['매장 사진', '메뉴 확인', '할인·적립 확인', '제출 완료'] : TPL ? ['매장 사진', '할인·전달사항', '제출 완료'] : ['매장 사진', '메뉴판', '메뉴 확인', '제출 완료'];
   $('#steps').innerHTML = names.map(x => `<li>${x}</li>`).join(''); $('#steps').classList.toggle('s3', TPL && !tm);
-  $('#npCard').classList.toggle('hidden', !(tm && tm.items.some(x => x.np))); $('#recapCard').classList.toggle('hidden', !tm); $('#toCard').classList.toggle('hidden', !tm); $('#togoCard').classList.toggle('hidden', !!tm); $('#toBox').classList.toggle('hidden', $('#toA').value !== '달라요'); $('#npBox').classList.toggle('hidden', $('#npA').value !== '달라요');
+  $('#npCard').classList.toggle('hidden', !(tm && tm.items.some(x => x.np))); $('#recapCard').classList.toggle('hidden', !tm); $('#toBox').classList.toggle('hidden', $('#toA').value !== '달라요'); $('#npBox').classList.toggle('hidden', $('#npA').value !== '달라요');
   $('#askTitle').textContent = tm ? '매장 확인' : '메뉴 확인'; $('#askSub').textContent = tm ? '우리 매장에 맞게 골라 주세요.' : '메뉴는 프랜차이즈 공통 메뉴로 준비해 드려요. 우리 매장과 다른 점만 알려 주세요.';
   $('#descHint').classList.toggle('hidden', TPL);
   $('#doneMsg').textContent = TPL && tm ? '확인해 주신 내용대로 메뉴와 매장 사진을 등록해 드려요. 메뉴 검수는 다시 요청드리지 않아요.' : TPL ? '담당자가 확인한 뒤 매장 사진을 등록하고 메뉴를 준비해 드려요.' : '담당자가 확인한 뒤 패스오더에 메뉴와 매장 사진을 등록해 드려요.';
   $('#togoMore').classList.toggle('hidden', $('#togo').value !== '있음');
-  $('#togoAmtBox').classList.toggle('hidden', $('#togoScope').value !== '전체 메뉴');
-  $('#togoRowsBox').classList.toggle('hidden', $('#togoScope').value !== '메뉴별');
+  const y = hasTo(); $('#togoScopeBox').classList.toggle('hidden', y); $('#toPart').classList.toggle('hidden', !y);   // 할인 메뉴가 표시된 템플릿은 금액과 메뉴만 확인
+  $('#togoAmtBox').classList.toggle('hidden', !y && $('#togoScope').value !== '전체 메뉴');
+  $('#togoRowsBox').classList.toggle('hidden', y || $('#togoScope').value !== '메뉴별');
 }
 function setTemplate(v) {
   if (v === TPL) return;
@@ -446,9 +446,10 @@ function setTemplate(v) {
 }
 const usedRows = () => togoRows.map(r => ({ m: String(r.m || '').trim(), a: toPrice(r.a) })).filter(r => r.m || r.a);   // 빈 줄은 빼고
 const wonText = v => Number(v).toLocaleString('ko-KR') + '원';
+const hasTo = () => !!(tm && tm.items.some(x => x.to));   // 템플릿에 포장 할인 메뉴가 표시돼 있는지 (금액은 백오피스에서 매장마다 따로 설정)
 function togoText() {
-  if (tm) return (tm.toAmt ? `${wonText(tm.toAmt)} 할인 (${tm.items.filter(x => x.to).length}개 메뉴)` : '없음 (매장·포장 가격 같음)') + ($('#toA').value === '달라요' ? ' / 다른 점: ' + $('#toD').value.trim() : '');
   if ($('#togo').value !== '있음') return '없음';
+  if (hasTo()) return `${wonText(toPrice($('#togoAmt').value))} (${tm.items.filter(x => x.to).length}개 메뉴)` + ($('#toA').value === '달라요' ? ' / 다른 점: ' + $('#toD').value.trim() : '');
   return $('#togoScope').value === '전체 메뉴' ? '전체 메뉴 ' + wonText(toPrice($('#togoAmt').value)) : usedRows().map(r => r.m + ' ' + wonText(r.a)).join(', ');
 }
 function renderRows() {
@@ -461,10 +462,10 @@ $('#togoRows').addEventListener('click', e => { const x = e.target.closest('[dat
 $('#togoAdd').onclick = () => { togoRows.push({ m: '', a: '' }); renderRows(); rowsChanged(); $('#togoRows .trow:last-child input').focus(); };
 renderRows();
 function togoIssue() {
-  if (tm) return !$('#toA').value ? '포장 할인을 확인해 주세요' : $('#toA').value === '달라요' && !$('#toD').value.trim() ? '포장 할인의 다른 점을 적어 주세요' : '';
   const v = $('#togo').value;
   if (!v) return '포장 할인 여부를 골라 주세요';
   if (v === '없음') return '';
+  if (hasTo()) return !(toPrice($('#togoAmt').value) > 0) ? '할인 금액을 적어 주세요' : !$('#toA').value ? '할인되는 메뉴를 확인해 주세요' : $('#toA').value === '달라요' && !$('#toD').value.trim() ? '할인 메뉴의 다른 점을 적어 주세요' : '';
   const how = $('#togoScope').value;
   if (!how) return '할인 방식을 골라 주세요';
   if (how === '전체 메뉴') return toPrice($('#togoAmt').value) > 0 ? '' : '할인 금액을 적어 주세요';
@@ -505,7 +506,7 @@ function npIssue() {
 /* 표시된 메뉴를 카테고리로 묶음: 전부면 「베이커리 전체 17개」, 일부면 이름 */
 const tmCats = () => { const m = new Map(); tm.items.forEach((x, i) => { if (!m.has(x.c)) m.set(x.c, []); m.get(x.c).push(i); }); return [...m]; };
 const tmGroup = k => tmCats().map(([c, ix]) => { const y = ix.filter(i => tm.items[i][k]); return !y.length ? '' : y.length === ix.length ? `${c} 전체 ${ix.length}개` : `${c} ${ix.length}개 중 ${y.length}개: ${y.map(i => tm.items[i].n).join(', ')}`; }).filter(Boolean);
-const tmSub = i => [tmPrice(i) !== tm.items[i].p ? '원래 ' + wonText(tm.items[i].p) : '', tm.toAmt && tm.items[i].to && tmPrice(i) > tm.toAmt ? '포장하면 ' + wonText(tmPrice(i) - tm.toAmt) : ''].filter(Boolean).join(' · ');
+const tmSub = i => tmPrice(i) !== tm.items[i].p ? '원래 ' + wonText(tm.items[i].p) : '';
 const catNote = ix => { const o = ix.filter(tmOff).length, c = ix.filter(i => !tmOff(i) && tmPrice(i) !== tm.items[i].p).length; return `${ix.length}개${o ? ` · 안 팔아요 ${o}` : ''}${c ? ` · 가격 수정 ${c}` : ''}`; };
 function catHead(i) { const g = $('#tmList').querySelector(`.tm[data-i="${i}"]`).closest('.tg'), ix = tmCats()[+g.dataset.c][1], s = g.querySelector('summary small'); s.textContent = catNote(ix); s.className = / · /.test(s.textContent) ? 'w' : ''; g.querySelector('.catoff').textContent = ix.every(tmOff) ? '다시 모두 팔아요로 바꾸기' : '이 카테고리는 모두 안 팔아요'; }
 function tmFilter() {   // 찾는 동안만 펼치고, 지우면 원래대로 접음
@@ -539,8 +540,7 @@ function renderTm() {
   const row = (x, i) => `<div class="tm${tmOff(i) ? ' off' : ''}${tmPrice(i) !== x.p ? ' chg' : ''}" data-i="${i}"><div class="nm">${esc(x.n)}<small>${tmSub(i)}</small></div><input inputmode="numeric" maxlength="9" value="${esc(tmEd[i] && tmEd[i].p != null ? tmEd[i].p : Number(x.p).toLocaleString('ko-KR'))}" aria-label="${esc(x.n)} 가격"${tmOff(i) ? ' disabled' : ''}><button type="button" aria-pressed="${tmOff(i)}">안 팔아요</button></div>`;
   $('#tmList').innerHTML = tmCats().map(([c, ix], k) => { const t = catNote(ix); return `<details class="tg" data-c="${k}" data-n="${esc(c)}"${open.includes(c) ? ' open' : ''}><summary>${esc(c)}<small${/ · /.test(t) ? ' class="w"' : ''}>${t}</small></summary><button type="button" class="catoff">${ix.every(tmOff) ? '다시 모두 팔아요로 바꾸기' : '이 카테고리는 모두 안 팔아요'}</button>${ix.map(i => row(tm.items[i], i)).join('')}</details>`; }).join('');
   const li = k => tmGroup(k).map(t => `<li>${esc(t)}</li>`).join('');
-  $('#npList').innerHTML = li('np'); $('#toList').innerHTML = tm.toAmt ? li('to') : '';
-  $('#toInfo').textContent = tm.toAmt ? `포장하면 아래 메뉴를 ${wonText(tm.toAmt)} 할인해요.` : '포장 할인 없이 등록돼요. 매장 가격과 포장 가격이 같아요.';
+  $('#npList').innerHTML = li('np'); $('#toList').innerHTML = li('to');
   tmFilter();
   renderTmAdds(); renderTmSum();
 }
@@ -585,11 +585,10 @@ function tplButton() { renderRecap(); const next = $('#next'), t = tplIssue(); n
 ['#togo', '#togoAmt', '#togoScope', '#npA', '#npD', '#toA', '#toD', '#tplMemo'].forEach(x => $(x).addEventListener('input', () => { applyTpl(); if (step === 6) { renderProgress(); tplButton(); } save(); }));
 async function submitTemplate() {
   if (tplIssue()) return tplButton();
-  if (tm) { $('#togo').value = tm.toAmt ? '있음' : '없음'; $('#togoScope').value = tm.toAmt ? '전체 메뉴' : ''; $('#togoAmt').value = tm.toAmt || ''; }   // 할인되는 메뉴와 답은 menuCheck 로 보냄
   const next = $('#next'); next.disabled = true; next.textContent = '보내는 중…';
-  const yes = $('#togo').value === '있음';
+  const yes = $('#togo').value === '있음', mark = hasTo();
   try {
-    const res = await api({ action: 'submit', template: true, togo: $('#togo').value, togoScope: yes ? $('#togoScope').value : '', togoAmt: yes && $('#togoScope').value === '전체 메뉴' ? toPrice($('#togoAmt').value) : '', togoRows: yes && $('#togoScope').value === '메뉴별' ? usedRows() : [], ...(tm ? { menuCheck: { ver: tm.ver, off: tm.items.map((x, i) => i).filter(tmOff), price: tm.items.map((x, i) => ({ i, p: tmPrice(i) })).filter(x => !tmOff(x.i) && x.p !== tm.items[x.i].p), add: tmDiff().add, noPoint: $('#npA').value, noPointMemo: $('#npD').value.trim(), togoSame: $('#toA').value, togoMemo: $('#toD').value.trim() } } : {}), checks: asks.map(x => ({ q: x.q, ...(askAns[x.q] || {}) })), memo: $('#tplMemo').value.trim(), intro: $('#intro').value.trim() });
+    const res = await api({ action: 'submit', template: true, togo: $('#togo').value, togoScope: yes && !mark ? $('#togoScope').value : '', togoAmt: yes && (mark || $('#togoScope').value === '전체 메뉴') ? toPrice($('#togoAmt').value) : '', togoRows: yes && !mark && $('#togoScope').value === '메뉴별' ? usedRows() : [], ...(tm ? { menuCheck: { ver: tm.ver, off: tm.items.map((x, i) => i).filter(tmOff), price: tm.items.map((x, i) => ({ i, p: tmPrice(i) })).filter(x => !tmOff(x.i) && x.p !== tm.items[x.i].p), add: tmDiff().add, noPoint: $('#npA').value, noPointMemo: $('#npD').value.trim(), togoSame: yes && mark ? $('#toA').value : '', togoMemo: yes && mark ? $('#toD').value.trim() : '' } } : {}), checks: asks.map(x => ({ q: x.q, ...(askAns[x.q] || {}) })), memo: $('#tplMemo').value.trim(), intro: $('#intro').value.trim() });
     if (!res.ok) throw new Error(res.error);
     $('#doneSum').textContent = [...PHOTO_KINDS.filter(k => photos[k].length).map(k => `${KLAB[k]} ${photos[k].length}장`), '포장 할인 ' + togoText()].join(' · ');
     if (STAFF) { show(6); $('#next').disabled = true; $('#next').textContent = '제출했어요'; stMsg('제출본을 저장했어요. 「점주 제출본 불러오기」를 눌러 검수해 주세요.'); }
@@ -701,7 +700,7 @@ function renderProgress() {
     ['외관', okN('exterior') || (okN('extra') ? '로고로 대신' : 0), true], ['매장 내부', okN('interior')], ['포스기', okN('pos'), 'imp'], ['키오스크', okN('kiosk'), 'imp'],
     ['추가 자료', okN('extra') + ($('#intro').value.trim() ? 1 : 0), false, true], ['메뉴판', okN('menu') || (menus.length ? 1 : 0), true]
   ];
-  if (TPL) items[5] = ['포장 할인', (tm || $('#togo').value) && !togoIssue() ? 1 : 0, true, true];
+  if (TPL) items[5] = ['포장 할인', $('#togo').value && !togoIssue() ? 1 : 0, true, true];
   if (TPL && tm) { items.splice(5, 0, ['메뉴 확인', tmSeen && !tmIssue() ? 1 : 0, true, true]); if (tm.items.some(x => x.np)) items.push(['적립 불가 메뉴', npIssue() ? 0 : 1, true, true]); }
   if (TPL && asks.length) items.push([tm ? '매장 확인' : '메뉴 확인', askIssue() ? 0 : 1, true, true]);
   if (step === 5) { $('#pct').textContent = '모든 단계를 마쳤어요.'; $('#check').innerHTML = ''; return; }
@@ -956,7 +955,7 @@ function renderStaffPhotos(ph) {
   };
   const changed = Object.keys(decisions).filter(k => decisions[k] !== review[k]).length;
   box.innerHTML = '<h2>제출된 사진 · 검수</h2><p class="mute">사진을 누르면 원본이 크게 열려요. 종류마다 승인/보완 요청을 고르고 「검수 결과 보내기」를 누르세요. 보완 요청한 항목은 사장님께 그 칸만 다시 올려 달라고 채널톡이 가요. 외관·내부(외관이 없으면 로고)는 승인하면 백오피스 「매장 이미지」에 저장돼요.</p>' +
-    (rvTpl ? `<div style="margin-top:12px;background:var(--accs);border-radius:12px;padding:12px"><h3>템플릿 매장 · 할인·전달사항</h3><p style="font-size:14px"><b>포장 할인:</b> ${esc(tplInfo.togo || '-')}</p>${tplInfo.checks.split('\n').filter(Boolean).map(t => `<p style="font-size:14px">${esc(t)}</p>`).join('')}<p style="font-size:14px;white-space:pre-wrap"><b>기타 전달사항:</b> ${esc(tplInfo.memo || '없음')}</p><p class="mute">할인과 안 파는 메뉴는 백오피스에서 직접 반영해 주세요.</p></div>` : '') +
+    (rvTpl ? `<div style="margin-top:12px;background:var(--accs);border-radius:12px;padding:12px"><h3>템플릿 매장 · 할인·전달사항</h3><p style="font-size:14px"><b>포장 할인:</b> ${esc(tplInfo.togo || '-')}</p>${tplInfo.checks.split('\n').filter(Boolean).map(t => `<p style="font-size:14px">${esc(t)}</p>`).join('')}<p style="font-size:14px;white-space:pre-wrap"><b>기타 전달사항:</b> ${esc(tplInfo.memo || '없음')}</p><p class="mute">포장 할인 금액과 안 파는 메뉴는 백오피스에서 따로 설정해 주세요.</p></div>` : '') +
     ['exterior', 'interior', 'menu', 'pos', 'kiosk', 'extra'].filter(k => !(rvTpl && k === 'menu')).map(sec).join('') + (staffIntro ? `<div style="margin-top:12px"><h3>매장 소개</h3><p style="white-space:pre-wrap;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">${esc(staffIntro)}</p></div>` : '') +
     `<button class="btn main" id="rvSend" style="width:100%;margin-top:14px" ${changed ? '' : 'disabled'}>${changed ? `검수 결과 보내기 (${changed}개)` : '바뀐 검수 결과 없음'}</button>`;
   box.classList.remove('hidden');
@@ -1047,7 +1046,7 @@ function demoAsks() {   // 미리보기용 질문 (컴포즈커피는 &ice=1)
 function demoStaff() {   // 미리보기용 제출본 (?preview=1&staff=1, 템플릿은 &tpl=1)
   const pic = (t, c) => ({ name: t, url: '#', thumb: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="${c}"/><text x="100" y="108" font-size="24" text-anchor="middle" fill="#fff">${t}</text></svg>`) });
   const tpl = q.get('tpl') === '1';
-  return { ok: true, submittedAt: '2026-12-29 10:00:00', template: tpl, togo: tpl && q.get('menus') === '1' ? '없음 (매장·포장 가격 같음) / 다른 점: 포장하면 1,000원 할인해요' : tpl ? '커피 500원, 디저트 1,000원' : '', checks: tpl && q.get('menus') === '1' ? '선택한 템플릿: 컴포즈커피\n⚠️ 포장 할인이 다르다고 하셨어요. 템플릿을 다시 확인해 주세요\n안 파는 메뉴: 쫀득카노\n가격을 바꾼 메뉴: 카페라떼 2,900원 → 3,200원\n추가한 메뉴: 흑임자라떼 4,500원\n적립 불가 메뉴: 같아요\n아이스크림 판매: 네' : tpl ? '안 파는 메뉴: 빙수 전체\n가격이 다른 메뉴: 아메리카노 2,000원' + (q.get('ice') === '1' ? '\n아이스크림 판매: 아니요' : '') : '', memo: tpl ? '1월 5일부터 영업해요' : '',
+  return { ok: true, submittedAt: '2026-12-29 10:00:00', template: tpl, togo: tpl && q.get('menus') === '1' ? '전체 메뉴 1,000원' : tpl ? '커피 500원, 디저트 1,000원' : '', checks: tpl && q.get('menus') === '1' ? '선택한 템플릿: 컴포즈커피\n⚠️ 포장 할인을 한다고 하셨는데, 고른 템플릿에는 할인 메뉴가 없어요. 템플릿을 다시 확인해 주세요\n안 파는 메뉴: 쫀득카노\n가격을 바꾼 메뉴: 카페라떼 2,900원 → 3,200원\n추가한 메뉴: 흑임자라떼 4,500원\n적립 불가 메뉴: 같아요\n아이스크림 판매: 네' : tpl ? '안 파는 메뉴: 빙수 전체\n가격이 다른 메뉴: 아메리카노 2,000원' + (q.get('ice') === '1' ? '\n아이스크림 판매: 아니요' : '') : '', memo: tpl ? '1월 5일부터 영업해요' : '',
     intro: '매일 아침 원두를 볶는 동네 카페예요.', menus: tpl ? [] : DEMO.menus, options: tpl ? [] : DEMO.options,
     photos: { exterior: [pic('외관', '#5b7c99')], interior: [pic('내부 1', '#8a6f56'), pic('내부 2', '#a08567')], menu: tpl ? [] : [pic('메뉴판', '#444')], pos: [pic('포스기', '#4a5a4a')], kiosk: [], extra: [] },
     review: { exterior: '대기', interior: '대기', menu: tpl ? '' : '대기', pos: '대기', kiosk: '', extra: '대기' } };
